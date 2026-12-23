@@ -26,8 +26,7 @@
   /* 個別クーポン(写真つきの札) */
   var COUPONS = [
     { key: 'fuku', code: 'fukubukuro', name: 'Yunth 福袋 2027', off: ['35', '%'],
-      s: J('2026-12-26T10:00'), e: J('2027-01-15T10:00'),
-      plus: '12/31(木)までのご注文に開運おみくじを同梱(先着3,000名様)', plusEnd: J('2027-01-01T00:00') },
+      s: J('2026-12-26T10:00'), e: J('2027-01-15T10:00') },
     { key: 'boost', code: 'yth-260', name: '美顔器 Deep Boost', off: ['7,809', '円'],
       s: J('2026-12-26T10:00'), e: J('2027-01-08T00:00'),
       plus: '生VC美白' + S1 + '美容液' + QD + '＋生VCシートマスク2枚<span class="nw">＋化粧水ミニをセットでお届け</span>',
@@ -125,7 +124,7 @@
     $('[data-gift-pre]').textContent = mode === 'cd' ? '1/1 0:00 から' : 'お正月だけの';
 
     /* FVのおみくじ案内は 1/3 23:59 で消す */
-    $('.fv-omk').hidden = t >= T.omkEnd;
+    $$('.fv-omk').forEach(function (el) { el.hidden = t >= T.omkEnd; });
 
     /* おみくじの期間: 開催中の行に印 */
     $$('.omk-pd [data-s]').forEach(function (r) {
