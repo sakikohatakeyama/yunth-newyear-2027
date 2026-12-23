@@ -30,7 +30,7 @@
       plus: '12/31(木)までのご注文に開運おみくじを同梱(先着3,000名様)', plusEnd: J('2027-01-01T00:00') },
     { key: 'boost', code: 'yth-260', name: '美顔器 Deep Boost', off: ['7,809', '円'],
       s: J('2026-12-26T10:00'), e: J('2027-01-08T00:00'),
-      plus: '生VC美白' + S1 + '美容液' + QD + '＋生VCシートマスク2枚＋化粧水ミニをセットでお届け',
+      plus: '生VC美白' + S1 + '美容液' + QD + '＋生VCシートマスク2枚<span class="nw">＋化粧水ミニをセットでお届け</span>',
       note: '※美顔器は1台です。' },
     { key: 'trial', code: 'y-101-p03', name: '生VC美白' + S1 + '美容液' + QD + ' お試しサイズ', off: ['50', '%'],
       lead: '新規購入者限定' }
@@ -59,7 +59,7 @@
     ['yb-127-001', 'ピュアマスク 大容量ボックスタイプ 28枚入り', [C20], 1],
     ['ys-r129', 'ピュアマスク 7枚入り 4袋/8袋セット', [C20], 1],
     ['pokemon', 'ポケモンパッケージ 美容液 1ml×28包', [C20], 0],
-    ['toystory', 'トイ・ストーリー コラボ 美容液 1ml×28包', [C20], 0],
+    ['toystory', 'トイ・ストーリー コラボ <span class="nw">美容液 1ml×28包</span>', [C20], 0],
     ['111-01', '生VC美白' + S1 + '化粧水' + QD + ' 120ml', [DEAL20], 0],
     ['112', '生VCトーンアップUV 30g', [DEAL20], 0],
     ['yb-123-001', 'クッションファンデーション エアレス 15g', [DEAL20], 0],
@@ -124,6 +124,9 @@
     $$('[data-period="omk"]').forEach(function (el) { el.innerHTML = span(T.ny, T.omkEnd); });
     $('[data-gift-pre]').textContent = mode === 'cd' ? '1/1 0:00 から' : 'お正月だけの';
 
+    /* FVのおみくじ案内は 1/3 23:59 で消す */
+    $('.fv-omk').hidden = t >= T.omkEnd;
+
     /* おみくじの期間: 開催中の行に印 */
     $$('.omk-pd [data-s]').forEach(function (r) {
       var st = state(J(r.dataset.s), J(r.dataset.e));
@@ -171,7 +174,7 @@
       var mk = it[3] && state(T.ny, it[3] === 'vc' ? T.vcEnd : T.end) !== 'end' ? '<span class="mk">お年玉</span>' : '';
       return '<a class="it" href="' + ITEM_URL + it[0] + '/" target="_blank" rel="noopener">' +
         '<span class="it-img"><img src="images/' + it[0] + '.webp" width="600" height="600" alt="" loading="lazy">' + mk + '</span>' +
-        of + '<span class="it-nm">' + it[1] + '</span></a>';
+        of + '<span class="it-nm">' + it[1].replace(/ ([^ <>]*\d[^ <>]*)$/, ' <span class="nw">$1</span>') + '</span></a>';
     }).join('');
   }
 

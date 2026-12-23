@@ -245,3 +245,7 @@ body{background:var(--r3);color:#fff}
 .tk--item .tk-v{flex-direction:row!important;gap:6px;flex-wrap:nowrap}
 .tk--item .tk-v .off{font-size:clamp(54px,15vw,68px)}
 .tk--item .tk-v .tk-w{font-size:clamp(22px,6vw,26px)}
+
+/* お年玉の※1が浮かないように・おみくじ案内の終了後非表示 */
+.gift-tb dd sup{display:inline;position:static;vertical-align:super;line-height:0}
+.fv-omk[hidden]{display:none}
