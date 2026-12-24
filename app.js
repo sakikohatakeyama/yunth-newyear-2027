@@ -165,7 +165,7 @@
 
     /* 個別クーポン */
     var card = function (c) {
-      return '<div class="tk tk--item">' +
+      return '<div class="tk tk--item tk--' + c.key + '"' + (c.key === 'trial' ? ' id="trial"' : '') + '>' +
         '<a class="tk-img" href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener"><img src="images/' + c.code + '.webp?v=6" width="600" height="600" alt="" loading="lazy"></a>' +
         '<div class="tk-r">' +
           (c.s ? badge(c.s, c.e) : '<p class="st st--on">' + c.lead + '</p>') +

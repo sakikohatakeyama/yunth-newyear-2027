@@ -386,3 +386,19 @@ body{background:var(--r3);color:#fff}
 .omk-pl .pl-lim b{font-family:"Jost",sans-serif;font-weight:600;font-size:1.4em;line-height:1.1;margin:0 .06em}
 .omk-pl .pl-one{display:inline-block;white-space:nowrap;letter-spacing:-.01em;font-size:clamp(13px,3.8vw,21px);margin:0 -10px}
 .omk-pl .tk--item .tk-dt{font-size:clamp(15px,4.4vw,24px);font-weight:500;white-space:nowrap;padding-top:12px;letter-spacing:0}
+/* 新規購入者限定(お試しサイズ): 金の札で他のクーポンと分ける */
+.tk--trial{scroll-margin-top:24px}
+.tk--trial .tk-img,.tk--trial .tk-r{background:#fbe6a6;border-color:#c08a2c}
+.tk--trial .tk-r{background:linear-gradient(100deg,#fbe6a6,#fff6d6 45%,#f3cf74)}
+.tk--trial .tk-r::before{border-color:rgba(140,90,20,.6)}
+.tk--trial .st{background:#3b1a12;color:#ffe9a8;font-size:clamp(17px,4.8vw,20px);padding:4px 18px}
+.tk--trial .tk-nm{margin-top:8px}
+.tk--trial .tk-v .off{color:#b3081f}
+.tk--trial .btn--cp,.tk--trial .btn--cp.is-off{background:linear-gradient(180deg,#5a2a1c,#34140c);color:#ffe9a8}
+@media (min-width:600px){ .tk--trial .tk-v .off{font-size:96px} }
+@media (max-width:599px){ .tk--trial .tk-img{background:linear-gradient(100deg,#fbe6a6,#fff6d6 45%,#f3cf74)} .tk--trial .tk-v .off{font-size:clamp(80px,24vw,104px)} }
+/* メニューの新規購入者限定 */
+.rail-nav .is-new a{margin:10px 0;padding:10px 8px 11px;border:none!important;border-radius:6px;background:var(--gold-grad);color:var(--r3)!important;line-height:1.35;font-weight:700;font-size:15px}
+.rail-nav .is-new a:hover{color:var(--r3)!important;filter:brightness(1.06)}
+.rail-nav .is-new b{display:block;font-size:19px}
+.rail-nav .is-new i{font-style:normal;font-family:"Jost",sans-serif;font-weight:600;font-size:1.3em;line-height:1}
