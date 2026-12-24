@@ -476,11 +476,18 @@ body{background:var(--r3);color:#fff}
 .it-of.is-soon small:first-child{margin-bottom:7px}
 .it-nm{margin-top:9px}
 /* お年玉の欄: ポチ袋+金額 */
-.gift--p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(6px,2vw,28px);margin:26px 0 0;padding:0;list-style:none}
-.gift--p li{display:flex;flex-direction:column;align-items:center;line-height:1.35}
-.pochi{position:relative;width:86%;max-width:220px;aspect-ratio:210/365;margin-bottom:14px;filter:drop-shadow(0 6px 12px rgba(80,0,12,.38))}
-.pochi::before{content:"";position:absolute;left:2.4%;right:2.4%;bottom:1.5%;height:66%;background:#e3bf7a;border-radius:4px}
-.pochi img{position:absolute;left:50%;top:-3%;height:69%;width:auto;max-width:none;transform:translateX(-50%)}
+.gift--p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,2.2vw,14px);margin:30px 0 0;padding:0;list-style:none}
+.gift--p li{display:flex;flex-direction:column;align-items:center;line-height:1.35;background:#a0001c;border-radius:clamp(14px,3.6vw,22px);padding:clamp(18px,4.6vw,28px) 0 clamp(14px,3.4vw,20px)}
+.pochi{position:relative;width:60%;max-width:190px;aspect-ratio:210/420;margin-bottom:10px}
+.pochi::before{content:"";position:absolute;left:2.4%;right:2.4%;bottom:1.5%;height:57%;background:#d9b062;border-radius:4px}
+.pochi img{position:absolute;left:50%;top:-.7%;height:63.2%;width:auto;max-width:none;transform:translateX(-50%)}
+.gift--p li:last-child .pochi img{height:67.9%;top:0}
 .pochi svg{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block}
 .pochi-t{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
-.gift--p li:last-child .pochi img{height:63%;top:0}
+@media (max-width:599px){
+  .gift--p{margin-left:-10px;margin-right:-10px}
+  .pochi{width:66%}
+  .gift--p .g-p{font-size:4.2vw}
+  .gift--p .g-p b{font-size:8.4vw}
+  .gift--p .g-v{font-size:3.7vw}
+}
