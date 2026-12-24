@@ -189,9 +189,10 @@
       if (!o) of = '<span class="it-of is-end">終了しました</span>';
       else {
         var sd = new Date(o.s + 9 * 3600000), soon = state(o.s, o.e) === 'soon' ? '<small>' + (sd.getUTCMonth() + 1) + '/' + sd.getUTCDate() + (o.h ? ' ' + sd.getUTCHours() + ':' + pad(sd.getUTCMinutes()) : '') + 'から</small>' : '';
-        var lb = o.t === 'c20' ? '20%OFFクーポン'
-          : o.t === 'c57' ? '57%OFFクーポン'
-          : '<small class="dl">楽天スーパーDEAL</small>ポイント' + o.v + '%還元';
+        var big = function (n, u) { return '<span class="it-v"><b>' + n + '</b>' + u + '</span>'; };
+        var lb = o.t === 'c20' ? big(20, '%OFF') + '<span class="it-c">クーポン</span>'
+          : o.t === 'c57' ? big(57, '%OFF') + '<span class="it-c">クーポン</span>'
+          : '<small class="dl">楽天スーパーDEAL</small><span class="it-c">ポイント</span>' + big(o.v, '%<em>還元</em>');
         of = '<span class="it-of' + (soon ? ' is-soon' : '') + '">' + soon + lb + '</span>';
       }
       var mk = it[3] && state(T.ny, it[3] === 'vc' ? T.vcEnd : T.end) !== 'end' ? '<span class="mk">お年玉</span>' : '';
