@@ -33,7 +33,7 @@
   var COUPONS = [
     { key: 'fuku', code: 'fukubukuro', name: 'Yunth 福袋 2027', off: ['35', '%'],
       s: J('2026-12-26T10:00'), e: J('2027-01-15T10:00'),
-      plus: '<span class="pl-lim">先着<b>3,000</b>名様</span><br><span class="pl-one">1/3(日)までのご注文に開運おみくじを同梱！</span>', plusEnd: T.omkEnd },
+      plus: '<span class="pl-lim">先着<b>3,000</b>名様</span><br><span class="pl-one">1/3(日)までのご注文に開運おみくじを同梱！</span>', plusEnd: T.ny },
     { key: 'boost', code: 'yth-260', name: '美顔器 Deep Boost', off: ['7,809', '円'],
       s: J('2026-12-26T10:00'), e: J('2027-01-08T00:00'),
       plus: '生VC美白' + S1 + '美容液' + QD + '＋生VCシートマスク2枚<span class="nw">＋化粧水ミニをセットでお届け</span>',
@@ -177,8 +177,9 @@
           btn(c.key, c.s, c.e) +
         '</div></div>';
     };
-    /* 福袋はおみくじと同じ欄([data-fuku])に出す。その欄がないページでは一覧に含める */
+    /* 福袋は年末だけおみくじと同じ欄([data-fuku])に出す。1/1からはおみくじが全品対象なので、クーポン一覧に並べる */
     var fk = $('[data-fuku]'), isF = function (c) { return c.key === 'fuku'; };
+    if (fk) { fk.hidden = mode === 'ny'; if (mode === 'ny') { fk.innerHTML = ''; fk = null; } }
     if (fk) fk.innerHTML = COUPONS.filter(isF).map(card).join('');
     $('[data-coupons]').innerHTML = COUPONS.filter(function (c) { return !(fk && isF(c)); }).map(card).join('');
 

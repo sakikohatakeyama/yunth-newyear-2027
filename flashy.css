@@ -503,3 +503,13 @@ body{background:var(--r3);color:#fff}
   .it{padding-bottom:18px}
   .mk{height:38px;font-size:19px;padding:0 12px;border-radius:9px;right:9px;top:9px}
 }
+/* おみくじ 年始版(全品対象) */
+.omk-ny{padding-bottom:22px}
+.omk-all{font-family:var(--mn);font-weight:800;color:var(--pk);line-height:1.25;margin:4px 0 0}
+.omk-all__d{display:block;font-size:clamp(19px,5.6vw,32px)}
+.omk-all__d small{font-size:.68em}
+.omk-all b{display:inline-block;font-size:clamp(58px,17.4vw,108px);font-weight:800;line-height:1.15;letter-spacing:.03em;background:linear-gradient(transparent 78%,#fdeea6 78%)}
+.omk-all__t{display:block;font-size:clamp(24px,7vw,43px);margin-top:6px}
+.omk-ny__c{display:block;width:78%;max-width:470px;height:auto;margin:20px auto 0;filter:drop-shadow(0 6px 12px rgba(190,40,90,.28))}
+[data-fuku][hidden]{display:none}
+.is-ny .omk-try{margin-top:4px}

@@ -29,7 +29,7 @@
   var mode = document.body.classList.contains('is-ny') ? 'ny' : 'cd';
   var layers = [].map.call(document.querySelectorAll('canvas.fx'), function (c) { return { c: c, x: c.getContext('2d'), p: [], w: 0, h: 0 }; });
   /* 量の調整(per が大きいほど少ない / max=1面の上限 / burst=最初の一斉の枚数) */
-  var AMT = { ny: { per: 8000, max: 100, burst: 50 }, cd: { per: 5200, max: 140 } };
+  var AMT = { ny: { per: 17000, max: 45, burst: 22 }, cd: { per: 5200, max: 140 } };
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
 
   function make(L, burst) {
