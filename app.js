@@ -84,8 +84,9 @@
     return '<span class="d">' + (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '</span><span class="w">(' + WK[d.getUTCDay()] + ')</span><span class="h">' + d.getUTCHours() + ':' + pad(d.getUTCMinutes()) + '</span>';
   }
   function span(s, e) { return '<span class="g">' + fmt(s) + '</span><span class="sep">〜</span><span class="g">' + fmt(e, true) + '</span>'; }
+  /* 割引表示: 大きい数字の右に「%OFF」「クーポン※」の2段 */
   function off(num, unit) {
-    return '<span class="off"><b>' + num + '</b><span class="off__u"><i class="' + (unit === '円' ? 'y' : 'p') + '">' + unit + '</i><i class="o">OFF</i></span></span>';
+    return '<span class="off"><b>' + num + '</b><span class="off__r"><span class="off__u"><i class="' + (unit === '円' ? 'y' : 'p') + '">' + unit + '</i><i class="o">OFF</i></span><span class="off__c">クーポン<sup>※</sup></span></span></span>';
   }
   function state(s, e) {
     var t = now();
@@ -136,7 +137,7 @@
     $('[data-coupon="c20"]').innerHTML =
       '<div class="tk-top">' + badge(T.ny, T.end) +
         '<p class="tk-lb">対象商品に使える</p>' +
-        '<p class="tk-v">' + off('20', '%') + '<span class="tk-w">クーポン<sup>※</sup></span></p>' +
+        '<p class="tk-v">' + off('20', '%') + '</p>' +
       '</div><div class="tk-bot">' +
         '<p class="tk-dt">' + span(T.ny, T.end) + '</p>' +
         '<p class="tk-sub">生VC美白' + S1 + '美容液' + QD + 'は1/5(火)9:59まで</p>' + NOTE +
@@ -150,7 +151,7 @@
         '<div class="tk-r">' +
           (c.s ? badge(c.s, c.e) : '<p class="st st--on">' + c.lead + '</p>') +
           '<p class="tk-nm"><a href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener">' + c.name + '</a></p>' +
-          '<p class="tk-v">' + off(c.off[0], c.off[1]) + '<span class="tk-w">クーポン<sup>※</sup></span></p>' +
+          '<p class="tk-v">' + off(c.off[0], c.off[1]) + '</p>' +
           (c.s ? '<p class="tk-dt">' + span(c.s, c.e) + '</p>' : '') +
           (c.plus && !(c.plusEnd && now() >= c.plusEnd) ? '<p class="tk-plus">' + c.plus + '</p>' : '') +
           (c.note ? '<p class="tk-note">' + c.note + '</p>' : '') + NOTE +

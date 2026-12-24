@@ -270,3 +270,16 @@ sup{font-size:.5em;vertical-align:top;line-height:1;position:relative;top:.15em;
 .fv-ny .nm{font-size:clamp(28px,8.4vw,60px);letter-spacing:.04em;white-space:nowrap}
 .g-n{display:block}
 .is-over .fv-cp,.is-over .fv-gift,.is-over .fv-omk{opacity:.45}
+
+/* 割引表示(全クーポン共通): 数字＋右に「%OFF」「クーポン※」の2段。大きさは .off の font-size だけで決まる */
+.off{align-items:center;gap:.05em}
+.off>b{line-height:.76}
+.off__r{display:flex;flex-direction:column;align-items:flex-start;gap:.05em}
+.off__u{flex-direction:row;align-items:baseline;gap:.02em;margin:0;line-height:1}
+.off__u i{line-height:.76}
+.off__u .p,.off__u .o{font-family:"Jost",sans-serif;font-weight:500;font-size:.43em;letter-spacing:0}
+.off__u .y{font-size:.36em;line-height:.9}
+.off__c{font-weight:700;font-size:.285em;line-height:1;white-space:nowrap}
+.off__c sup{font-size:.42em;top:0;margin-left:.1em}
+.fv-cp__v .off,.tk--main .tk-v .off{font-size:clamp(100px,30vw,156px)}
+.tk--item .tk-v .off{font-size:clamp(62px,18vw,84px)}
