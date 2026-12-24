@@ -160,6 +160,9 @@
         '<p class="tk-sub">生VC美白' + S1 + '美容液' + QD + 'は1/5(火)9:59まで</p>' + NOTE + c20Buttons() +
       '</div>';
 
+    /* 「開運おみくじ付福袋」はおみくじ終了後(1/4〜)は出さない */
+    $$('.omk-cap').forEach(function (el) { el.hidden = now() >= T.omkEnd; });
+
     /* 個別クーポン */
     var card = function (c) {
       return '<div class="tk tk--item">' +

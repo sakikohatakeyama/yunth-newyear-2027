@@ -373,3 +373,8 @@ body{background:var(--r3);color:#fff}
   .omk-nt{position:relative}
   .omk-nt::before{content:"";position:absolute;right:0;bottom:calc(100% - 6px);width:70px;aspect-ratio:202/248;background:url(images/omk-ribbon-r.webp) center/contain no-repeat;z-index:2;pointer-events:none}
 }
+/* 見出し画像の右下の空きに入れる文字 */
+.omk-hd{position:relative;container-type:inline-size}
+.omk-cap{position:absolute;left:69.4%;top:95.3%;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--mn);font-weight:800;font-size:5.25cqw;line-height:1.35;letter-spacing:.01em;color:var(--pk);background:linear-gradient(transparent 74%,#fdeea6 74%)}
+.omk-cap b{font-weight:800;font-size:1.22em}
+.omk-cap[hidden]{display:none}
