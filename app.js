@@ -223,6 +223,18 @@
     $$('[data-cd-mini]').forEach(function (el) { el.textContent = over ? '' : d + '日 ' + pad(h) + ':' + pad(m) + ':' + pad(s); });
   }
 
+  /* おみくじの羊: 見えたら大吉→中吉→小吉→福来る賞の順に1回だけ出る */
+  var sheep = $('.omk-sheep');
+  if (sheep && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sheep.classList.add('is-wait');
+    var io = new IntersectionObserver(function (en) {
+      if (!en.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      sheep.classList.add('is-pop');
+    }, { threshold: 0.45 });
+    io.observe(sheep);
+  }
+
   render();
   tick();
   setInterval(tick, 1000);

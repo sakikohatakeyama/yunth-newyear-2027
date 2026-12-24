@@ -299,8 +299,44 @@ body{background:var(--r3);color:#fff}
 .fv-cd .fv-vis .fv-ttl{margin-top:calc(var(--u) * 1)}
 .fv-cd .fv-vis .fv-dt{margin-top:calc(var(--u) * 1.4)}
 
-/* 福袋クーポン＋開運おみくじ(1つの欄) */
-.omk-fk{margin-bottom:24px}
-.omk-fk [data-fuku]{margin-top:20px}
-.omk-amp{margin:0 .12em;font-size:.8em}
-@media (max-width:699px){ .omk-fk{padding:52px 20px 0} }
+/* 福袋＋開運おみくじ = 1枚のバナー(.omk-one)。支給バナーの地色・明朝・クリームの札に合わせる */
+.sec-omk{padding:44px 20px!important}
+.omk-one{--pk:#f34579;--mn:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;max-width:640px;margin:0 auto;overflow:hidden;background:#fef0f7;border-radius:6px;box-shadow:0 0 0 3px #e9c06a,0 0 0 4px #fff2c8,0 14px 28px rgba(60,0,10,.35);text-align:center}
+.omk-hd{margin:0;line-height:0}
+.omk-hd::after{display:none}
+.omk-hd img,.omk-date{display:block;width:100%;height:auto}
+.omk-mid{padding:6px 28px 20px}
+.omk-pl{position:relative;isolation:isolate;padding:26px 30px 28px;--c:polygon(22px 0,calc(100% - 22px) 0,100% 22px,100% calc(100% - 22px),calc(100% - 22px) 100%,22px 100%,0 calc(100% - 22px),0 22px);background:#fdf3e4;clip-path:var(--c)}
+.omk-pl::before,.omk-pl::after{content:"";position:absolute;z-index:-1;clip-path:var(--c)}
+.omk-pl::before{inset:6px;background:var(--pk)}
+.omk-pl::after{inset:10px;background:#fffaf0}
+.omk-pl .tk--item{display:block;margin:0}
+.omk-pl .tk-img{display:none}
+.omk-pl .tk-r{border:none!important;background:none;-webkit-mask:none;mask:none;padding:0}
+.omk-pl .tk-r::before{display:none}
+.omk-pl .st{background:var(--pk)}
+.omk-pl .tk-nm{font-family:var(--mn);font-weight:800;font-size:clamp(23px,6.6vw,32px);margin-top:6px}
+.omk-pl .tk-nm a{color:var(--pk)}
+.omk-pl .tk-plus{font-size:16px;font-weight:700;color:var(--pk)}
+.omk-pl .btn--cp,.omk-pl .btn--cp.is-off{background:linear-gradient(180deg,#ff6a96,#ee2f68);font-size:17px;padding:13px 8px;max-width:400px;margin-left:auto;margin-right:auto}
+.omk-try{font-family:var(--mn);font-weight:700;font-size:clamp(22px,6.4vw,32px);color:var(--pk);margin:22px 0 12px;display:flex;justify-content:center;align-items:center;gap:12px;line-height:1.3}
+.omk-try::before,.omk-try::after{content:"";height:1.1em;border-left:2px solid var(--pk);transform:rotate(-40deg)}
+.omk-try::after{transform:rotate(40deg)}
+.omk-pl .omk-lead{font-family:var(--mn);font-weight:800;font-size:clamp(20px,5.8vw,30px);margin:0;color:var(--pk);line-height:1.3}
+.omk-pl .omk-lead b{font-family:inherit;font-weight:800;font-size:1.7em;background:none;color:#c8951c;-webkit-text-fill-color:currentColor}
+.omk-pl .omk-sheep{gap:12px 10px;margin-top:12px}
+.omk-pl .omk-sheep li{position:relative;color:var(--pk);filter:drop-shadow(0 0 1px #f34579) drop-shadow(0 0 1px #f34579)}
+.omk-pl .omk-sheep span{font-family:var(--mn);font-weight:800;font-size:clamp(23px,7vw,32px)}
+.omk-pl .omk-sheep .sm{font-size:clamp(17px,4.9vw,24px)}
+.omk-pl .omk-hit{font-family:var(--mn);font-weight:700;font-size:clamp(17px,5vw,24px);color:var(--pk);background:none;-webkit-text-fill-color:currentColor}
+.omk-nt{background:var(--pk);color:#fff;font-size:14px;line-height:1.75;padding:10px 16px 22px;font-weight:500}
+@media (min-width:700px){ .omk-pl .omk-sheep span{font-size:26px} .omk-pl .omk-sheep .sm{font-size:19px} }
+@media (max-width:699px){ .sec-omk{padding:36px 12px!important} .omk-mid{padding:4px 12px 14px} .omk-pl{padding:24px 20px 26px} }
+.omk-one .ex{font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:.92em}
+/* 羊がぽんぽんぽんと順番に出る(1回だけ) */
+.omk-sheep.is-wait li{opacity:0}
+.omk-sheep.is-pop li{animation:sheepPop .5s cubic-bezier(.3,1.5,.5,1) both}
+.omk-sheep.is-pop li:nth-child(2){animation-delay:.4s}
+.omk-sheep.is-pop li:nth-child(3){animation-delay:.8s}
+.omk-sheep.is-pop li:nth-child(4){animation-delay:1.2s}
+@keyframes sheepPop{0%{opacity:0;transform:scale(.3)}40%{opacity:1}100%{opacity:1;transform:none}}
