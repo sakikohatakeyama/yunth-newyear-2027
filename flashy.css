@@ -346,7 +346,7 @@ body{background:var(--r3);color:#fff}
 /* 「2027年まで あと」の数字はカウントの数字と同じ書体に */
 .lb-n{font-family:"Jost",sans-serif;font-weight:500;font-size:1.3em;line-height:1;letter-spacing:.02em;margin-right:.06em}
 /* タイマーを台座のすぐ下へ */
-.fv-cd .fv-vis{height:calc(var(--u) * 126.5)}
+.fv-cd .fv-vis{height:calc(var(--u) * 129.5)}
 .fv-cd .cd-lb{color:#fff;line-height:1.3;text-shadow:0 0 5px rgba(110,0,16,.95),0 1px 10px rgba(110,0,16,.9)}
 .bar-cd .lb-n{display:inline;font-size:1.15em}
 /* おみくじの期間(吹き出し)。文字も形もHTML/CSS */
