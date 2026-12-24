@@ -551,3 +551,13 @@ body{background:var(--r3);color:#fff}
 .fv-ny .fv-vis .fv-lead{margin-top:calc(var(--u) * 1.4)}
 .fv-ny .fv-vis .fv-ttl{margin-top:calc(var(--u) * .8)}
 .fv-ny .fv-vis .yr{font-size:calc(var(--u) * 26)}
+/* スマホ: シートマスク・おみくじの左右を札と同じ余白に揃える */
+@media (max-width:599px){
+  .fv-ny .fv-gift,.fv-ny .fv-omk{margin-left:0;margin-right:0}
+  .fv-ny .fv-gift .g-p,.fv-ny .fv-gift .g-v{zoom:.88}
+  .fv-ny .fv-omk__t{font-size:clamp(12px,3.85cqw,24px)}
+}
+/* 年始タイマー: 背景を金に、見出しと枠は赤 */
+.cd-band{background:linear-gradient(180deg,#fff3c9 0%,#f3d68a 45%,#dcae55 100%);border-bottom-color:#b8862f}
+.cd-band .cd--ny .cd-lb{color:#a50d22}
+.cd-band .cd--ny .pk{background:linear-gradient(#fff,#fff) center/calc(100% - 10px) calc(100% - 22px) no-repeat,linear-gradient(180deg,#d3152f,#a50d22);filter:drop-shadow(0 3px 6px rgba(120,60,0,.3))}
