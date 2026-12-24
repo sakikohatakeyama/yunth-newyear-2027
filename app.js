@@ -43,17 +43,17 @@
     ['yb-116-001', '生VA美容液' + QD + ' 1ml×28包', [C20], 1],
     ['yb-125-001', '生AZ美容液 1g×28包', [C20], 1],
     ['yb-126-001', '生PDRN' + S2 + '美容液 1ml×28包', [C20], 1],
-    ['ys-r184', '美顔器 Deep Boostセット', [C20], 1],
-    ['500-08', '選べる楽天市場限定セット', [C20], 1],
-    ['10000007', '生VC美白' + S1 + 'クリーム' + QD + ' 30g', [C20], 1],
-    ['ys-r186', '生VC美白' + S1 + '化粧水' + QD + '＋リフィル2パック 大容量セット', [C20], 1],
-    ['yb-115-001', '生VCホワイトクリアフォーム 120g', [C20], 1],
-    ['yb-120-001', 'フュージョンクレンジング 120ml', [C20], 1],
+    ['ys-r184', '美顔器 <span class="nw">Deep Boostセット</span>', [C20], 1],
+    ['500-08', '選べる<span class="nw">楽天市場限定セット</span>', [C20], 1],
+    ['10000007', '生VC美白' + S1 + '<span class="nw">クリーム' + QD + '</span> 30g', [C20], 1],
+    ['ys-r186', '生VC美白' + S1 + '化粧水' + QD + '<span class="nw">＋リフィル2パック</span> <span class="nw">大容量セット</span>', [C20], 1],
+    ['yb-115-001', '生VCホワイト<span class="nw">クリアフォーム 120g</span>', [C20], 1],
+    ['yb-120-001', 'フュージョン<span class="nw">クレンジング 120ml</span>', [C20], 1],
     ['yb-117-001', '生VCホワイト乳液 75ml', [C20], 1],
     ['yb-113-001', '美白' + S1 + 'ハンドセラム 35g', [C20], 1],
     ['yb-114-001', '生VCリップ美容液', [C20], 1],
     ['yb-118-001', 'VAリンクルアイセラム 10ml', [C20], 1],
-    ['yb-121-001', 'マルチスクエアシートマスク', [C20], 1],
+    ['yb-121-001', 'マルチスクエア<span class="nw">シートマスク</span>', [C20], 1],
     ['10000001', '美白' + S1 + 'シートマスク 22ml×6枚', [C20], 1],
     ['yb-127-001', 'ピュアマスク 大容量ボックスタイプ 28枚入り', [C20], 1],
     ['ys-r129', 'ピュアマスク 7枚入り 4袋/8袋セット', [C20], 1],
@@ -147,7 +147,7 @@
     /* 個別クーポン */
     $('[data-coupons]').innerHTML = COUPONS.map(function (c) {
       return '<div class="tk tk--item">' +
-        '<a class="tk-img" href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener"><img src="images/' + c.code + '.webp" width="600" height="600" alt="" loading="lazy"></a>' +
+        '<a class="tk-img" href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener"><img src="images/' + c.code + '.webp?v=2" width="600" height="600" alt="" loading="lazy"></a>' +
         '<div class="tk-r">' +
           (c.s ? badge(c.s, c.e) : '<p class="st st--on">' + c.lead + '</p>') +
           '<p class="tk-nm"><a href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener">' + c.name + '</a></p>' +
@@ -173,7 +173,7 @@
       }
       var mk = it[3] && state(T.ny, it[3] === 'vc' ? T.vcEnd : T.end) !== 'end' ? '<span class="mk">お年玉</span>' : '';
       return '<a class="it" href="' + ITEM_URL + it[0] + '/" target="_blank" rel="noopener">' +
-        '<span class="it-img"><img src="images/' + it[0] + '.webp" width="600" height="600" alt="" loading="lazy">' + mk + '</span>' +
+        '<span class="it-img"><img src="images/' + it[0] + '.webp?v=2" width="600" height="600" alt="" loading="lazy">' + mk + '</span>' +
         of + '<span class="it-nm">' + it[1].replace(/ ([^ <>]*\d[^ <>]*)$/, ' <span class="nw">$1</span>') + '</span></a>';
     }).join('');
   }
