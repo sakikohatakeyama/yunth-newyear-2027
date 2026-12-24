@@ -561,11 +561,6 @@ body{background:var(--r3);color:#fff}
 .cd-band{background:linear-gradient(180deg,#fff3c9 0%,#f3d68a 45%,#dcae55 100%);border-bottom-color:#b8862f}
 .cd-band .cd--ny .cd-lb{color:#a50d22}
 .cd-band .cd--ny .pk{background:linear-gradient(#fff,#fff) center/calc(100% - 10px) calc(100% - 22px) no-repeat,linear-gradient(180deg,#d3152f,#a50d22);filter:drop-shadow(0 3px 6px rgba(120,60,0,.3))}
-/* 商品が奇数のとき、最後の1枚は横長にして右の空きを埋める(左に写真・右に文字) */
-.sec-items .it:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr auto auto 1fr;padding-bottom:0}
-.sec-items .it:last-child:nth-child(odd) .it-img{grid-column:1;grid-row:1/-1}
-.sec-items .it:last-child:nth-child(odd) .it-of{grid-column:2;grid-row:2;margin-top:0}
-.sec-items .it:last-child:nth-child(odd) .it-nm{grid-column:2;grid-row:3}
 /* 1/4 0:00〜(おみくじ終了後): おみくじの案内を消し、福袋だけの欄にする */
 .omk-hd--fk{display:none;padding:26px 28px 14px}
 .omk-hd--fk img{max-width:470px;margin:0 auto;border-radius:12px}
