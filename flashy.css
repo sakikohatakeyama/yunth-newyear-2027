@@ -566,3 +566,10 @@ body{background:var(--r3);color:#fff}
 .sec-items .it:last-child:nth-child(odd) .it-img{grid-column:1;grid-row:1/-1}
 .sec-items .it:last-child:nth-child(odd) .it-of{grid-column:2;grid-row:2;margin-top:0}
 .sec-items .it:last-child:nth-child(odd) .it-nm{grid-column:2;grid-row:3}
+/* 1/4 0:00〜(おみくじ終了後): おみくじの案内を消し、福袋だけの欄にする */
+.omk-hd--fk{display:none;padding:26px 28px 14px}
+.omk-hd--fk img{max-width:470px;margin:0 auto;border-radius:12px}
+.is-omkend .omk-hd--fk{display:block}
+.is-omkend .omk-hd--ny,.is-omkend .omk-all,.is-omkend .omk-try,.is-omkend .omk-kj,.is-omkend .omk-ds,.is-omkend .omk-nt,.is-omkend .omk-x{display:none!important}
+.is-omkend .omk-mid{padding-bottom:28px}
+@media (max-width:699px){.omk-hd--fk{padding:20px 24px 12px}.is-omkend .omk-mid{padding-bottom:20px}}

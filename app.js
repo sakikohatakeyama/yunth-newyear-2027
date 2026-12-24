@@ -131,6 +131,8 @@
     mode = t < T.ny ? 'cd' : 'ny';
     document.body.classList.toggle('is-cd', mode === 'cd');
     document.body.classList.toggle('is-ny', mode === 'ny');
+    /* 1/4 0:00〜: おみくじの案内を消して福袋だけにする */
+    document.body.classList.toggle('is-omkend', t >= T.omkEnd);
     document.dispatchEvent(new CustomEvent('yunth:mode', { detail: mode }));
     document.title = mode === 'cd' ? 'Yunth 2026 COUNTDOWN｜年末年始のお得' : 'Yunth 2027 HAPPY NEW YEAR｜新年のお得';
 
