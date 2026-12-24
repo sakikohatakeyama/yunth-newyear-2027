@@ -89,7 +89,7 @@
 
   /* お年玉: 見えたら左右の下から紙吹雪が1回だけパーンと飛ぶ(N=片側の枚数) */
   (function () {
-    var sec = document.querySelector('.sec-gift'), box = sec && sec.querySelector('.gift'), N = 85;
+    var sec = document.querySelector('.sec-gift'), box = sec && sec.querySelector('.gift'), N = innerWidth < 600 ? 18 : 28;
     if (!box || !('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (en) {
       if (!en.some(function (e) { return e.isIntersecting; })) return;
