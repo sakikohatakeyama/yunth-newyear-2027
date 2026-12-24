@@ -378,3 +378,9 @@ body{background:var(--r3);color:#fff}
 .omk-cap{position:absolute;left:69.4%;top:95.3%;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--mn);font-weight:800;font-size:5.25cqw;line-height:1.35;letter-spacing:.01em;color:var(--pk);background:linear-gradient(transparent 74%,#fdeea6 74%)}
 .omk-cap b{font-weight:800;font-size:1.22em}
 .omk-cap[hidden]{display:none}
+/* 福袋の札: 割引と同梱の案内を大きく */
+.omk-pl .tk-v .off{font-size:clamp(88px,27vw,128px)}
+.omk-pl .tk-v{margin:14px 0 14px}
+.omk-pl .tk-plus{font-size:clamp(17px,4.9vw,21px);line-height:1.5;margin:10px 0 8px}
+.omk-pl .pl-lim{display:inline-block;background:linear-gradient(transparent 70%,#fdeea6 70%);padding:0 .2em}
+.omk-pl .pl-lim b{font-family:"Jost",sans-serif;font-weight:600;font-size:1.4em;line-height:1.1;margin:0 .06em}
