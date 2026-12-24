@@ -459,3 +459,7 @@ body{background:var(--r3);color:#fff}
 .fv-omk__i img{height:auto;filter:drop-shadow(0 4px 10px rgba(80,0,12,.4))}
 .fv-omk__i img:first-child{width:43%;max-width:250px}
 .fv-omk__i img:last-child{width:50%;max-width:290px;border-radius:4px}
+/* 年始: タイマーはFVと別の枠(濃い赤の帯) */
+.cd-band{background:linear-gradient(180deg,#8f0a1c,#a50d22);padding:26px 20px 30px;text-align:center;border-bottom:4px solid #d9a94e}
+.cd-band .cd--ny{margin-top:0}
+.fv-ny .fv-omk{margin-bottom:6px}
