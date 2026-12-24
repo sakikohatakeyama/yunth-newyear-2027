@@ -87,6 +87,44 @@
     requestAnimationFrame(frame);
   }
 
+  /* お年玉: 見えたら左右の下から紙吹雪が1回だけパーンと飛ぶ(N=片側の枚数) */
+  (function () {
+    var sec = document.querySelector('.sec-gift'), box = sec && sec.querySelector('.gift'), N = 85;
+    if (!box || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (en) {
+      if (!en.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect(); pop();
+    }, { threshold: .5 });
+    io.observe(box);
+    function pop() {
+      var c = document.createElement('canvas'), x = c.getContext('2d'), d = Math.min(devicePixelRatio || 1, 2);
+      var w = sec.clientWidth, h = sec.clientHeight, P = [], last = 0;
+      c.className = 'fx-gift'; c.setAttribute('aria-hidden', 'true'); c.width = w * d; c.height = h * d; x.scale(d, d); sec.appendChild(c);
+      [0, 1].forEach(function (side) {
+        for (var i = 0; i < N; i++) {
+          var an = rnd(.95, 1.5), v = rnd(.55, 1.15) * h * 2.3;
+          P.push({ x: side ? w + 6 : -6, y: h * .86, vx: Math.cos(an) * v * (side ? -1 : 1) * Math.min(1, w / 520), vy: -Math.sin(an) * v,
+            s: rnd(7, 14), r: rnd(0, 6.28), vr: rnd(-7, 7), t: rnd(0, 6.28), rd: Math.random() < .2, col: CONF[(Math.random() * CONF.length) | 0] });
+        }
+      });
+      (function run(now) {
+        var dt = last ? Math.min((now - last) / 1000, .033) : .016; last = now;
+        x.clearRect(0, 0, w, h);
+        P = P.filter(function (p) {
+          p.vx *= Math.pow(.2, dt); if (p.vy < 0) p.vy *= Math.pow(.2, dt);
+          p.vy = Math.min(p.vy + 620 * dt, 130 + p.s * 7);
+          p.t += dt * 5; p.x += (p.vx + Math.sin(p.t) * 26) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+          if (p.y > h + 14) return false;
+          x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.col;
+          if (p.rd) { x.beginPath(); x.arc(0, 0, p.s / 2.6, 0, 6.28); x.fill(); }
+          else { var k = p.s * .55 * Math.abs(Math.cos(p.t)) + 1.5; x.fillRect(-p.s / 2, -k / 2, p.s, k); }
+          x.restore(); return true;
+        });
+        if (P.length) requestAnimationFrame(run); else c.remove();
+      })(performance.now());
+    }
+  })();
+
   document.addEventListener('yunth:mode', function (e) {
     if (e.detail === mode) return;
     mode = e.detail;

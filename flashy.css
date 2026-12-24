@@ -463,3 +463,9 @@ body{background:var(--r3);color:#fff}
 .cd-band{background:linear-gradient(180deg,#8f0a1c,#a50d22);padding:26px 20px 30px;text-align:center;border-bottom:4px solid #d9a94e}
 .cd-band .cd--ny{margin-top:0}
 .fv-ny .fv-omk{margin-bottom:6px}
+/* お年玉マーク: 金の角丸四角 */
+.mk{width:auto;height:30px;padding:0 9px;border-radius:7px;right:6px;top:6px;font-size:15px}
+.mk-in{background:var(--gold-grad);color:var(--r3);border-radius:6px;padding:1px 9px;font-size:15px}
+/* お年玉: 見えたらクラッカーのように紙吹雪 */
+.sec-gift{position:relative;overflow:hidden}
+.fx-gift{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
