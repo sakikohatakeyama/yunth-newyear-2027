@@ -568,3 +568,7 @@ body{background:var(--r3);color:#fff}
 .is-omkend .omk-hd--ny,.is-omkend .omk-all,.is-omkend .omk-try,.is-omkend .omk-kj,.is-omkend .omk-ds,.is-omkend .omk-nt,.is-omkend .omk-x{display:none!important}
 .is-omkend .omk-mid{padding-bottom:28px}
 @media (max-width:699px){.omk-hd--fk{padding:20px 24px 12px}.is-omkend .omk-mid{padding-bottom:20px}}
+/* タイマーの数字の枠: ギザギザをやめてまっすぐに */
+.fv-cd .pk,.cd-band .cd--ny .pk{-webkit-mask:none;mask:none;clip-path:none;border-radius:6px}
+.fv-cd .pk{background:linear-gradient(#fff,#fff) center/calc(100% - 10px) calc(100% - 10px) no-repeat,var(--gold-grad)}
+.cd-band .cd--ny .pk{background:linear-gradient(#fff,#fff) center/calc(100% - 10px) calc(100% - 10px) no-repeat,linear-gradient(180deg,#d3152f,#a50d22)}
