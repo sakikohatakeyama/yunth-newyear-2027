@@ -544,3 +544,10 @@ body{background:var(--r3);color:#fff}
 /* おみくじ3行の左右の端を揃える(日付の行の幅に合わせた倍率) */
 .fv-ny .fv-omk__t small{font-size:1.924em;line-height:1.15}
 .fv-ny .fv-omk__t b{font-size:1.582em;line-height:1.25}
+/* 年始FV: 全体の期間はタイトルの下に(札には入れない) */
+.fv-ny .fv-vis .fv-dt{display:table;margin:calc(var(--u) * 1) auto 0;padding:calc(var(--u) * .3) calc(var(--u) * 1);font-size:calc(var(--u) * 4.5);white-space:nowrap;color:#fff;text-shadow:0 1px 6px rgba(110,0,16,.6)}
+/* 日付が商品写真に重ならないよう、上の文字を詰める */
+.fv-ny .fv-vis{padding-top:calc(var(--u) * 3)}
+.fv-ny .fv-vis .fv-lead{margin-top:calc(var(--u) * 1.4)}
+.fv-ny .fv-vis .fv-ttl{margin-top:calc(var(--u) * .8)}
+.fv-ny .fv-vis .yr{font-size:calc(var(--u) * 26)}

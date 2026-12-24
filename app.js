@@ -118,7 +118,7 @@
   function c20Buttons() {
     if (now() < T.c20b) return btn('c20a', T.ny, T.c20b);
     if (now() >= T.end) return '';
-    var h = '<div class="tk-sp"><p class="tk-for">生VC美白' + S1 + '美容液' + QD + '<b>以外</b>の対象商品</p>' + btn('c20b', T.c20b, T.end) + '</div>';
+    var h = '<div class="tk-sp"><p class="tk-for">生VC美白' + S1 + '美容液' + QD + '<b>以外</b>の対象商品</p><p class="tk-for__dt">' + span(T.c20b, T.end) + '</p>' + btn('c20b', T.c20b, T.end) + '</div>';
     if (now() < T.vcEnd) h += '<div class="tk-sp"><p class="tk-for">生VC美白' + S1 + '美容液' + QD + '<b>のみ</b></p><p class="tk-for__dt">' + span(T.c20v, T.vcEnd) + '</p>' +
       btn('c20v', T.c20v, T.vcEnd) + '</div>';
     return h;
@@ -156,8 +156,8 @@
         '<p class="tk-lb">対象商品に使える</p>' +
         '<p class="tk-v">' + off('20', '%') + '</p>' +
       '</div><div class="tk-bot">' +
-        '<p class="tk-dt">' + span(T.ny, T.end) + '</p>' +
-        NOTE + c20Buttons() +
+        /* 期間はクーポンごと: 1/3まで①、1/4からは②③それぞれのボタンの上に出す */
+        (t < T.c20b ? '<p class="tk-dt">' + span(T.ny, T.c20b) + '</p>' : '') + NOTE + c20Buttons() +
       '</div>';
 
     /* 「開運おみくじ付福袋」はおみくじ終了後(1/4〜)は出さない */
