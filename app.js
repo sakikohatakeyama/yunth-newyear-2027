@@ -244,8 +244,17 @@
     io.observe(sheep);
   }
 
+  /* 上部の固定ロゴ: FVのロゴが画面から出たら表示(スマホ・タブレット) */
+  function topbar() {
+    var l = $$('.fv-logo').filter(function (e) { return e.offsetHeight; })[0];
+    document.body.classList.toggle('is-top', !!l && l.getBoundingClientRect().bottom < 8);
+  }
+  addEventListener('scroll', topbar, { passive: true });
+  addEventListener('resize', topbar);
+
   render();
   tick();
+  topbar();
   setInterval(tick, 1000);
   /* 期間の切り替わり(クーポン開始・終了)を反映 */
   setInterval(render, 60000);

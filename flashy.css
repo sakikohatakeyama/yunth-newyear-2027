@@ -575,3 +575,11 @@ body{background:var(--r3);color:#fff}
 /* 1/4〜のVC美容液クーポンの商品写真 */
 .tk-vc{display:block;width:min(56%,220px);margin:4px auto 12px}
 .tk-vc img{display:block;width:100%;height:auto;border-radius:6px}
+/* スマホ・タブレット: 上部の固定ロゴ(PCは左側に常に出ているので不要) */
+.topbar{position:fixed;left:0;right:0;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:var(--r3);border-bottom:2px solid #e2b75e;text-align:center;transform:translateY(-102%);visibility:hidden;transition:transform .25s,visibility .25s}
+.topbar a{display:inline-block;padding:9px 28px 8px}
+.topbar img{display:block;width:96px;height:auto}
+.is-top .topbar{transform:none;visibility:visible}
+@media (max-width:1179px){html{scroll-padding-top:52px}}
+@media (min-width:1180px){.topbar{display:none}}
+@media (prefers-reduced-motion:reduce){.topbar{transition:none}}
