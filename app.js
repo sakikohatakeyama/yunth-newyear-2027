@@ -208,7 +208,7 @@
     var ph = Object.keys(T).filter(function (k) { return t >= T[k]; }).length;
     if (ph !== phase) { phase = ph; render(); }
     var target = mode === 'cd' ? T.ny : T.end;
-    var lb = mode === 'cd' ? '2027年まで あと' : '20%OFFクーポン終了まで あと';
+    var lb = mode === 'cd' ? '2027年まで あと' : '年始セール終了まで あと';
     var left = target - t;
     var over = left <= 0;
     document.body.classList.toggle('is-over', mode === 'ny' && over);
