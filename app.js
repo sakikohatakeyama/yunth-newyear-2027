@@ -110,7 +110,7 @@
   function btn(key, s, e) {
     var st = state(s, e);
     if (st === 'end') return '';
-    var ok = st === 'on' && LINKS[key];
+    var ok = !!LINKS[key]; /* 開始前でも獲得できる */
     return '<a class="btn btn--cp' + (ok ? '' : ' is-off') + '"' + (ok ? ' href="' + LINKS[key].replace(/&/g, '&amp;') + '" target="_blank" rel="noopener"' : ' aria-disabled="true"') + '>クーポンを獲得する</a>';
   }
 
@@ -120,7 +120,7 @@
     if (now() >= T.end) return '';
     var h = '<div class="tk-sp"><p class="tk-for">生VC美白' + S1 + '美容液' + QD + '<b>以外</b>の対象商品</p>' + btn('c20b', T.c20b, T.end) + '</div>';
     if (now() < T.vcEnd) h += '<div class="tk-sp"><p class="tk-for">生VC美白' + S1 + '美容液' + QD + '<b>のみ</b></p><p class="tk-for__dt">' + span(T.c20v, T.vcEnd) + '</p>' +
-      (now() < T.c20v ? '<p class="btn btn--cp is-wait">1/4(月)19:00 スタート</p>' : btn('c20v', T.c20v, T.vcEnd)) + '</div>';
+      btn('c20v', T.c20v, T.vcEnd) + '</div>';
     return h;
   }
 
