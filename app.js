@@ -177,9 +177,8 @@
           btn(c.key, c.s, c.e) +
         '</div></div>';
     };
-    /* 福袋は年末だけおみくじと同じ欄([data-fuku])に出す。1/1からはおみくじが全品対象なので、クーポン一覧に並べる */
+    /* 福袋はおみくじと同じ欄([data-fuku])に出す。その欄がないページでは一覧に含める */
     var fk = $('[data-fuku]'), isF = function (c) { return c.key === 'fuku'; };
-    if (fk) { fk.hidden = mode === 'ny'; if (mode === 'ny') { fk.innerHTML = ''; fk = null; } }
     if (fk) fk.innerHTML = COUPONS.filter(isF).map(card).join('');
     $('[data-coupons]').innerHTML = COUPONS.filter(function (c) { return !(fk && isF(c)); }).map(card).join('');
 
