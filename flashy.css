@@ -531,3 +531,7 @@ body{background:var(--r3);color:#fff}
 .fv-ny .fv-gift .g-v,.gift--p .g-v{line-height:1.1;margin-top:0}
 .fv-ny .fv-gift .g-p b,.gift--p .g-p b{line-height:1}
 .fv-ny .fv-gift sup,.gift--p sup{line-height:0;position:relative;top:.62em}
+/* 期間の吹き出しを上に寄せる */
+.is-ny .omk-mid{padding-bottom:10px}
+.is-ny .omk-ds{padding-top:10px;padding-bottom:38px}
+@media (max-width:699px){.is-ny .omk-mid{padding-bottom:8px}.is-ny .omk-ds{padding-top:8px;padding-bottom:32px}}
