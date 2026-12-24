@@ -340,3 +340,6 @@ body{background:var(--r3);color:#fff}
 .omk-sheep.is-pop li:nth-child(3){animation-delay:.8s}
 .omk-sheep.is-pop li:nth-child(4){animation-delay:1.2s}
 @keyframes sheepPop{0%{opacity:0;transform:scale(.3)}40%{opacity:1}100%{opacity:1;transform:none}}
+/* タイマーの枠を金に(白い面のまわりに金の縁) */
+.fv-cd .pk,.cd--ny .pk{background:linear-gradient(#fff,#fff) center/calc(100% - 10px) calc(100% - 22px) no-repeat,var(--gold-grad)}
+.fv-cd .pk::before,.fv-cd .pk::after,.cd--ny .pk::before,.cd--ny .pk::after{display:none}
