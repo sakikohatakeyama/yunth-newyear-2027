@@ -264,3 +264,6 @@ body{background:var(--r3);color:#fff}
   .omk-sheep .sm{font-size:21px}
 }
 @media (max-width:699px){ .omk-in{padding:0 20px 44px} }
+
+/* FVの商品画像(中央=生VC美白美容液) */
+.fv-items{display:block;width:calc(100% + 16px);max-width:600px;height:auto;margin:18px auto 20px;position:relative;left:50%;transform:translateX(-50%)}
