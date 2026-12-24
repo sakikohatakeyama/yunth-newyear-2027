@@ -304,7 +304,7 @@ body{background:var(--r3);color:#fff}
 .omk-one{--pk:#f34579;--mn:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;max-width:640px;margin:0 auto;overflow:hidden;background:#fef0f7;border-radius:6px;box-shadow:0 0 0 3px #e9c06a,0 0 0 4px #fff2c8,0 14px 28px rgba(60,0,10,.35);text-align:center}
 .omk-hd{margin:0;line-height:0}
 .omk-hd::after{display:none}
-.omk-hd img,.omk-date{display:block;width:100%;height:auto}
+.omk-hd img{display:block;width:100%;height:auto}
 .omk-mid{padding:6px 28px 20px}
 .omk-pl{position:relative;isolation:isolate;padding:26px 30px 28px;--c:polygon(22px 0,calc(100% - 22px) 0,100% 22px,100% calc(100% - 22px),calc(100% - 22px) 100%,22px 100%,0 calc(100% - 22px),0 22px);background:#fdf3e4;clip-path:var(--c)}
 .omk-pl::before,.omk-pl::after{content:"";position:absolute;z-index:-1;clip-path:var(--c)}
@@ -349,3 +349,27 @@ body{background:var(--r3);color:#fff}
 .fv-cd .fv-vis{height:calc(var(--u) * 126.5)}
 .fv-cd .cd-lb{color:#fff;line-height:1.3;text-shadow:0 0 5px rgba(110,0,16,.95),0 1px 10px rgba(110,0,16,.9)}
 .bar-cd .lb-n{display:inline;font-size:1.15em}
+/* おみくじの期間(吹き出し)。文字も形もHTML/CSS */
+.omk-ds{position:relative;z-index:1;isolation:isolate;margin:0;padding:22px 28px 30px;display:grid;gap:14px}
+.omk-ds::before{content:"";position:absolute;inset:0;z-index:-1;background:url(images/omk-pattern.svg) center/44px auto,linear-gradient(180deg,#fff,#fbd0e1);-webkit-mask-image:linear-gradient(180deg,transparent,#000 45%);mask-image:linear-gradient(180deg,transparent,#000 45%)}
+.omk-ds::after{content:"";position:absolute;left:0;bottom:-10px;width:62px;aspect-ratio:172/96;background:url(images/omk-ribbon-l.webp) center/contain no-repeat;z-index:2}
+.omk-ds>div{position:relative;display:grid;grid-template-columns:56% 1fr;align-items:center;min-height:58px;background:#fff;border:2px solid var(--pk);border-radius:40px;overflow:hidden;font-family:var(--mn);line-height:1.25}
+.omk-ds dt{align-self:stretch;display:flex;align-items:center;justify-content:center;white-space:nowrap;background:var(--pk);color:#fff;font-weight:700;font-size:23px;padding:0 34px 0 16px;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 50%,calc(100% - 34px) 100%,0 100%)}
+.omk-ds dt b{font-size:1.4em;font-weight:800;line-height:1}
+.omk-ds dt small{font-size:.66em;margin-left:2px}
+.omk-ds dt i{font-style:normal;margin:0 1px}
+.omk-ds dd{margin:0;padding:0 16px 0 4px;text-align:center;font-weight:700;font-size:21px;color:#1c1416}
+.omk-ds em{font-style:normal;color:var(--pk);background:linear-gradient(transparent 72%,#fdeea6 72%)}
+@media (max-width:699px){
+  .omk-ds{padding:18px 10px 26px;gap:12px}
+  .omk-ds>div{grid-template-columns:64% 1fr;min-height:60px}
+  .omk-ds dt{font-size:clamp(14px,4.05vw,19px);padding:0 18px 0 10px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
+  .omk-ds dt b{font-size:1.35em}
+  .omk-ds dt small{font-size:max(12px,.68em);margin-left:1px}
+  .omk-ds dd{padding:0 10px 0 0;font-size:clamp(16px,4.5vw,19px)}
+  .omk-ds dd>span,.omk-ds dd>em{display:table;margin:0 auto}
+}
+@media (min-width:700px){
+  .omk-nt{position:relative}
+  .omk-nt::before{content:"";position:absolute;right:0;bottom:calc(100% - 6px);width:70px;aspect-ratio:202/248;background:url(images/omk-ribbon-r.webp) center/contain no-repeat;z-index:2;pointer-events:none}
+}
