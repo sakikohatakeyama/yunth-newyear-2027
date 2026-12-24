@@ -513,3 +513,18 @@ body{background:var(--r3);color:#fff}
 .omk-hd--ny .omk-cap{top:93.5%}
 /* 文中の数字を、ほかの数字と同じ書体(Jost)に */
 .fv-omk .nm-j,.omk-all .nm-j{display:inline;font-family:"Jost",sans-serif;font-weight:600;font-size:1.16em;line-height:1;letter-spacing:.01em;margin:0 .04em}
+/* 年始FV: シートマスクとおみくじをコンパクトに */
+.fv-ny .fv-gift .g-i{height:clamp(62px,17vw,96px);width:auto;margin-bottom:4px}
+.fv-ny .fv-gift li{padding-top:12px;padding-bottom:10px}
+.fv-ny .fv-omk{display:grid;grid-template-columns:44% minmax(0,1fr);align-items:center;gap:clamp(12px,3.4vw,24px);max-width:600px;margin:16px auto 0;text-align:center;line-height:1.35}
+.fv-ny .fv-omk[hidden]{display:none}
+.fv-ny .fv-omk .fv-omk__i{display:block;margin:0}
+.fv-ny .fv-omk__i img{display:block;width:100%;max-width:none}
+.fv-ny .fv-omk__t{font-size:clamp(17px,4.9vw,28px)}
+.fv-ny .fv-omk__t>.nw,.fv-ny .fv-omk__t>span:last-child{display:block;font-size:1em;white-space:nowrap}
+.fv-ny .fv-omk__t b{display:block;font-size:1.28em;white-space:nowrap}
+.fv-ny .fv-omk__t small{font-size:1em;margin:0 0 2px}
+@media (max-width:599px){
+  .fv-ny .fv-omk{grid-template-columns:40% minmax(0,1fr);gap:10px;margin-left:-8px;margin-right:-8px}
+  .fv-ny .fv-omk__t{font-size:clamp(15px,4.6vw,27px)}
+}
