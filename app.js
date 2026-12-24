@@ -147,7 +147,7 @@
     /* 個別クーポン */
     $('[data-coupons]').innerHTML = COUPONS.map(function (c) {
       return '<div class="tk tk--item">' +
-        '<a class="tk-img" href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener"><img src="images/' + c.code + '.webp?v=4" width="600" height="600" alt="" loading="lazy"></a>' +
+        '<a class="tk-img" href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener"><img src="images/' + c.code + '.webp?v=5" width="600" height="600" alt="" loading="lazy"></a>' +
         '<div class="tk-r">' +
           (c.s ? badge(c.s, c.e) : '<p class="st st--on">' + c.lead + '</p>') +
           '<p class="tk-nm"><a href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener">' + c.name + '</a></p>' +
@@ -173,7 +173,7 @@
       }
       var mk = it[3] && state(T.ny, it[3] === 'vc' ? T.vcEnd : T.end) !== 'end' ? '<span class="mk">お年玉</span>' : '';
       return '<a class="it" href="' + ITEM_URL + it[0] + '/" target="_blank" rel="noopener">' +
-        '<span class="it-img"><img src="images/' + it[0] + '.webp?v=4" width="600" height="600" alt="" loading="lazy">' + mk + '</span>' +
+        '<span class="it-img"><img src="images/' + it[0] + '.webp?v=5" width="600" height="600" alt="" loading="lazy">' + mk + '</span>' +
         of + '<span class="it-nm">' + it[1].replace(/ ([^ <>]*\d[^ <>]*)$/, ' <span class="nw">$1</span>') + '</span></a>';
     }).join('');
   }
