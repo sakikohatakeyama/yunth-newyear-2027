@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=6">
-<link rel="stylesheet" href="flashy.css?v=17">
+<link rel="stylesheet" href="flashy.css?v=18">
 </head>
 <body class="is-cd">
 
@@ -18,12 +18,14 @@
 
   <!-- ▼ 年末FV（12/31 23:59まで）: 1包ずつのカウントダウン -->
   <header class="fv fv-cd only-cd">
+    <img class="fv-bg" src="images/fv-bg.webp?v=1" alt="Yunthの商品（生VC美白美容液、美顔器 Deep Boostほか）" width="1280" height="1920">
     <canvas class="fx" aria-hidden="true"></canvas>
+    <div class="fv-vis">
     <a class="fv-logo" href="https://www.rakuten.co.jp/yunth/"><img src="images/logo.png" alt="Yunth 楽天市場店トップへ" width="903" height="300"></a>
     <p class="fv-lead">今年もありがとうございました。</p>
     <h1 class="fv-ttl"><span class="yr">2026</span><span class="nm">COUNTDOWN</span></h1>
     <p class="fv-dt" data-period="cd"></p>
-    <img class="fv-items" src="images/fv-items.webp?v=1" alt="Yunthの商品（生VC美白美容液、美顔器 Deep Boostほか）" width="1400" height="893">
+    </div>
     <div class="cd" data-cd>
       <p class="cd-lb" data-cd-lb></p>
       <div class="cd-t" data-cd-t></div>
@@ -32,11 +34,13 @@
 
   <!-- ▼ 年始FV（1/1 0:00から） -->
   <header class="fv fv-ny only-ny">
+    <img class="fv-bg" src="images/fv-bg.webp?v=1" alt="Yunthの商品（生VC美白美容液、美顔器 Deep Boostほか）" width="1280" height="1920">
     <canvas class="fx" aria-hidden="true"></canvas>
+    <div class="fv-vis">
     <a class="fv-logo" href="https://www.rakuten.co.jp/yunth/"><img src="images/logo.png" alt="Yunth 楽天市場店トップへ" width="903" height="300"></a>
     <p class="fv-lead">あけましておめでとうございます</p>
     <h1 class="fv-ttl"><span class="nm">HAPPY NEW YEAR</span><span class="yr">2027</span></h1>
-    <img class="fv-items" src="images/fv-items.webp?v=1" alt="Yunthの商品（生VC美白美容液、美顔器 Deep Boostほか）" width="1400" height="893">
+    </div>
     <div class="fv-cp">
       <p class="fv-cp__lb">対象商品に使える</p>
       <p class="fv-cp__v"><span data-off="20,%"></span></p>

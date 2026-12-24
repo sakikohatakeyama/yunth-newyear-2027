@@ -265,9 +265,6 @@ body{background:var(--r3);color:#fff}
 }
 @media (max-width:699px){ .omk-in{padding:0 20px 44px} }
 
-/* FVの商品画像(中央=生VC美白美容液) */
-.fv-items{display:block;width:calc(100% + 16px);max-width:600px;height:auto;margin:18px auto 20px;position:relative;left:50%;transform:translateX(-50%)}
-
 /* 20%OFFクーポンの切り替え(1/4〜は2種類) */
 .tk-re{font-size:14px;line-height:1.55;margin-top:10px}
 .tk-sp{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(59,42,44,.3)}
@@ -276,3 +273,28 @@ body{background:var(--r3);color:#fff}
 .tk-for__dt{font-size:15px;margin-top:2px}
 .tk-sp .btn--cp{margin-top:8px}
 .btn--cp.is-wait{background:#3b2a2c;box-shadow:none;cursor:default}
+
+/* FV: 支給画像(2:3)を背景に、上の空きへタイトルを重ねる。大きさは画像の幅に連動(--u = 幅の1%。左右の余白40pxを足し戻す) */
+.fv{container-type:inline-size}
+.fv-cd,.fv-ny{background:linear-gradient(180deg,var(--r2) 0,var(--r2) calc(150cqi + 60px),var(--r3) 100%)}
+.fv>.fv-bg{position:absolute;left:0;top:0;width:100%;height:auto;z-index:-1;
+  -webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent)}
+.fv-vis{--u:calc((100cqi + 40px) / 100);margin:-20px -20px 0;height:calc(var(--u) * 151);padding-top:calc(var(--u) * 4.5)}
+.fv-ny .fv-vis{height:calc(var(--u) * 131)}
+.fv-vis .fv-logo{display:block}
+.fv-vis .fv-logo img{width:calc(var(--u) * 27)}
+.fv-vis .fv-lead{font-size:calc(var(--u) * 4.9);margin-top:calc(var(--u) * 2.4);line-height:1.4;font-weight:700;text-shadow:0 1px 8px rgba(110,0,16,.55)}
+.fv-vis .fv-ttl{margin-top:calc(var(--u) * 1.6)}
+.fv-ny .fv-vis .nm{font-size:calc(var(--u) * 9.1);font-weight:600;text-shadow:0 2px 12px rgba(110,0,16,.5)}
+.fv-ny .fv-vis .yr{font-size:calc(var(--u) * 31);line-height:.92;filter:drop-shadow(0 2px 8px rgba(90,0,12,.45))}
+.fv-cd .fv-vis .yr{font-size:calc(var(--u) * 22.5);line-height:.92;filter:drop-shadow(0 2px 8px rgba(90,0,12,.45))}
+.fv-cd .fv-vis .nm{font-size:calc(var(--u) * 11.4);text-shadow:0 2px 12px rgba(110,0,16,.5)}
+.fv-cd .fv-vis .fv-dt{font-size:max(14px,calc(var(--u) * 3.6));margin-top:calc(var(--u) * 2);padding:calc(var(--u) * .6) 0;text-shadow:0 1px 6px rgba(110,0,16,.6)}
+.fv-ny .fv-cp{margin-top:0}
+.fv-cd .cd{margin-top:0}
+.fv-cd .cd-lb{text-shadow:0 1px 6px rgba(90,0,12,.7)}
+.fv-cd .fv-vis{padding-top:calc(var(--u) * 3.4)}
+.fv-cd .fv-vis .fv-logo img{width:calc(var(--u) * 22)}
+.fv-cd .fv-vis .fv-lead{margin-top:calc(var(--u) * 1.6)}
+.fv-cd .fv-vis .fv-ttl{margin-top:calc(var(--u) * 1)}
+.fv-cd .fv-vis .fv-dt{margin-top:calc(var(--u) * 1.4)}
