@@ -526,3 +526,8 @@ body{background:var(--r3);color:#fff}
 .fv-ny .fv-omk .fv-omk__i{flex:1 1 0;min-width:0;max-width:236px;display:block;margin:0}
 .fv-ny .fv-omk__i img{display:block;width:100%;max-width:none}
 @media (max-width:599px){.fv-ny .fv-omk{margin-left:-12px;margin-right:-12px}}
+/* 「◯円以上で」と「シートマスク◯枚」の行間を詰める(トップとお年玉の欄) */
+.fv-ny .fv-gift .g-p,.gift--p .g-p{line-height:1.05}
+.fv-ny .fv-gift .g-v,.gift--p .g-v{line-height:1.1;margin-top:0}
+.fv-ny .fv-gift .g-p b,.gift--p .g-p b{line-height:1}
+.fv-ny .fv-gift sup,.gift--p sup{line-height:0;position:relative;top:.62em}
