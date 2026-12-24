@@ -118,10 +118,9 @@
   function c20Buttons() {
     if (now() < T.c20b) return btn('c20a', T.ny, T.c20b);
     if (now() >= T.end) return '';
-    var h = '<div class="tk-sp"><p class="tk-for">対象商品に使える</p><p class="tk-for__dt">' + span(T.c20b, T.end) + '</p>' + btn('c20b', T.c20b, T.end) + '</div>';
-    if (now() < T.vcEnd) h += '<div class="tk-sp"><a class="tk-vc" href="' + ITEM_URL + '10000000/" target="_blank" rel="noopener"><img src="images/10000000.webp?v=6" width="600" height="600" alt="生VC美白美容液"></a><p class="tk-for">生VC美白' + S1 + '美容液' + QD + 'に使える</p><p class="tk-for__dt">' + span(T.c20v, T.vcEnd) + '</p>' +
-      btn('c20v', T.c20v, T.vcEnd) + '</div>';
-    return h;
+    var vc = now() < T.vcEnd; /* VC美容液のクーポンがある間は上に出し、下を「その他」にする */
+    return (vc ? '<div class="tk-sp"><a class="tk-vc" href="' + ITEM_URL + '10000000/" target="_blank" rel="noopener"><img src="images/10000000.webp?v=6" width="600" height="600" alt="生VC美白美容液"></a><p class="tk-for">生VC美白' + S1 + '美容液' + QD + 'に使える</p><p class="tk-for__dt">' + span(T.c20v, T.vcEnd) + '</p>' + btn('c20v', T.c20v, T.vcEnd) + '</div>' : '') +
+      '<div class="tk-sp"><p class="tk-for">' + (vc ? 'その他' : '') + '対象商品に使える</p><p class="tk-for__dt">' + span(T.c20b, T.end) + '</p>' + btn('c20b', T.c20b, T.end) + '</div>';
   }
 
   /* ── 描画 ── */
