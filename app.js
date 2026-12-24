@@ -157,7 +157,7 @@
         '<p class="tk-v">' + off('20', '%') + '</p>' +
       '</div><div class="tk-bot">' +
         '<p class="tk-dt">' + span(T.ny, T.end) + '</p>' +
-        '<p class="tk-sub">生VC美白' + S1 + '美容液' + QD + 'は1/5(火)9:59まで</p>' + NOTE + c20Buttons() +
+        NOTE + c20Buttons() +
       '</div>';
 
     /* 「開運おみくじ付福袋」はおみくじ終了後(1/4〜)は出さない */
