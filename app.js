@@ -189,10 +189,10 @@
       if (!o) of = '<span class="it-of is-end">終了しました</span>';
       else {
         var sd = new Date(o.s + 9 * 3600000), soon = state(o.s, o.e) === 'soon' ? '<small>' + (sd.getUTCMonth() + 1) + '/' + sd.getUTCDate() + (o.h ? ' ' + sd.getUTCHours() + ':' + pad(sd.getUTCMinutes()) : '') + 'から</small>' : '';
-        var big = function (n, u) { return '<span class="it-v"><b>' + n + '</b>' + u + '</span>'; };
-        var lb = o.t === 'c20' ? big(20, '%OFF') + '<span class="it-c">クーポン</span>'
-          : o.t === 'c57' ? big(57, '%OFF') + '<span class="it-c">クーポン</span>'
-          : '<small class="dl">楽天スーパーDEAL</small><span class="it-c">ポイント</span>' + big(o.v, '%<em>還元</em>');
+        var big = function (n, r1, r2) { return '<span class="off"><b>' + n + '</b><span class="off__r"><span class="off__u"><i class="p">' + r1 + '</i></span><span class="off__c">' + r2 + '</span></span></span>'; };
+        var lb = o.t === 'c20' ? big(20, '%OFF', 'クーポン')
+          : o.t === 'c57' ? big(57, '%OFF', 'クーポン')
+          : '<small class="dl">楽天スーパーDEAL</small><span class="it-c">ポイント</span>' + big(o.v, '%', '還元');
         of = '<span class="it-of' + (soon ? ' is-soon' : '') + '">' + soon + lb + '</span>';
       }
       var mk = it[3] && state(T.ny, it[3] === 'vc' ? T.vcEnd : T.end) !== 'end' ? '<span class="mk">お年玉</span>' : '';
