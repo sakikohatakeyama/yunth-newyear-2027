@@ -402,3 +402,29 @@ body{background:var(--r3);color:#fff}
 .rail-nav .is-new a:hover{color:var(--r3)!important;filter:brightness(1.06)}
 .rail-nav .is-new b{display:block;font-size:19px}
 .rail-nav .is-new i{font-style:normal;font-family:"Jost",sans-serif;font-weight:600;font-size:1.3em;line-height:1}
+/* 日付を全体的に大きく(スマホでも1行に収まる大きさ) */
+.fv-cp__dt,.tk--main .tk-dt,.gift-dt{font-size:clamp(17px,5.1vw,25px);font-weight:500;line-height:1.5;white-space:nowrap}
+.tk-for__dt{font-size:clamp(16px,4.8vw,23px);font-weight:500;white-space:nowrap}
+.tk--item .tk-dt{font-size:clamp(15px,4.5vw,20px);font-weight:500;white-space:nowrap;padding-top:10px;letter-spacing:0}
+@media (min-width:600px) and (max-width:699px){ .tk--item .tk-dt{font-size:3.1vw} }
+.g .w{font-size:max(14px,.76em);margin:0 .08em}
+.fv-cd .fv-vis .fv-dt{font-size:calc(var(--u) * 4.5);white-space:nowrap;margin-top:calc(var(--u) * 1);padding:calc(var(--u) * .3) 0}
+.fv-omk span{font-size:clamp(17px,5vw,22px);font-weight:700}
+.tk-sub{font-size:clamp(15px,4.3vw,19px);font-weight:500;color:var(--ink)}
+.tk-re{font-size:clamp(15px,4.3vw,18px);font-weight:500}
+.tk--main .st,.tk-r .st{font-size:17px;padding:3px 14px}
+.sec-gift .pre{font-size:clamp(19px,5.4vw,24px);font-weight:700;letter-spacing:.06em}
+.sec-gift .note{font-size:15px}
+.it-of small:not(.dl){font-size:17px;font-weight:700}
+/* おみくじの期間 */
+.omk-ds>div{grid-template-columns:60% 1fr;min-height:64px}
+.omk-ds dt{font-size:25px;padding:0 20px 0 14px}
+.omk-ds dd{font-size:20px;padding:0 14px 0 2px}
+@media (max-width:699px){
+  .omk-ds>div{grid-template-columns:1fr;border-radius:16px}
+  .omk-ds dt{font-size:clamp(20px,5.9vw,27px);padding:9px 6px 16px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),50% 100%,0 calc(100% - 8px))}
+  .omk-ds dt small{font-size:.66em}
+  .omk-ds dd{padding:4px 8px 10px;font-size:clamp(19px,5.4vw,24px)}
+  .omk-ds dd>span,.omk-ds dd>em{display:inline}
+}
+.tk--boost .tk-v{margin-bottom:16px!important}
