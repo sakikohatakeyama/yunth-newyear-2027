@@ -219,7 +219,10 @@
         el.children[i].children[1].textContent = c[1];
       });
     });
-    $$('[data-cd-lb]').forEach(function (el) { el.textContent = over ? '20%OFFクーポンは終了しました' : lb; });
+    $$('[data-cd-lb]').forEach(function (el) { 
+      var tx = over ? '20%OFFクーポンは終了しました' : lb;
+      if (el.textContent !== tx) el.innerHTML = tx.replace(/\d+%?(OFF)?/g, '<span class="lb-n">$&</span>');
+    });
     $$('[data-cd-mini]').forEach(function (el) { el.textContent = over ? '' : d + '日 ' + pad(h) + ':' + pad(m) + ':' + pad(s); });
   }
 

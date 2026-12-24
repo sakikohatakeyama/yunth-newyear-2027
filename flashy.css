@@ -343,3 +343,9 @@ body{background:var(--r3);color:#fff}
 /* タイマーの枠を金に(白い面のまわりに金の縁) */
 .fv-cd .pk,.cd--ny .pk{background:linear-gradient(#fff,#fff) center/calc(100% - 10px) calc(100% - 22px) no-repeat,var(--gold-grad)}
 .fv-cd .pk::before,.fv-cd .pk::after,.cd--ny .pk::before,.cd--ny .pk::after{display:none}
+/* 「2027年まで あと」の数字はカウントの数字と同じ書体に */
+.lb-n{font-family:"Jost",sans-serif;font-weight:500;font-size:1.3em;line-height:1;letter-spacing:.02em;margin-right:.06em}
+/* タイマーを台座のすぐ下へ */
+.fv-cd .fv-vis{height:calc(var(--u) * 126.5)}
+.fv-cd .cd-lb{color:#fff;line-height:1.3;text-shadow:0 0 5px rgba(110,0,16,.95),0 1px 10px rgba(110,0,16,.9)}
+.bar-cd .lb-n{display:inline;font-size:1.15em}
