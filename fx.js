@@ -89,7 +89,7 @@
 
   /* お年玉: 見えたら左右の下から紙吹雪が1回だけパーンと飛ぶ(N=片側の枚数) */
   (function () {
-    var sec = document.querySelector('.sec-gift'), box = sec && sec.querySelector('.gift'), N = innerWidth < 600 ? 18 : 28;
+    var sec = document.querySelector('.sec-gift'), box = sec && sec.querySelector('.gift'), N = innerWidth < 600 ? 11 : 17;
     if (!box || !('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (en) {
       if (!en.some(function (e) { return e.isIntersecting; })) return;
@@ -98,7 +98,7 @@
     io.observe(box);
     function pop() {
       var c = document.createElement('canvas'), x = c.getContext('2d'), d = Math.min(devicePixelRatio || 1, 2);
-      var w = sec.clientWidth, h = sec.clientHeight, P = [], last = 0;
+      var w = sec.clientWidth, h = sec.clientHeight, P = [], last = 0, t0 = 0;
       c.className = 'fx-gift'; c.setAttribute('aria-hidden', 'true'); c.width = w * d; c.height = h * d; x.scale(d, d); sec.appendChild(c);
       [0, 1].forEach(function (side) {
         for (var i = 0; i < N; i++) {
@@ -109,7 +109,11 @@
       });
       (function run(now) {
         var dt = last ? Math.min((now - last) / 1000, .033) : .016; last = now;
+        if (!t0) t0 = now;
+        var el = (now - t0) / 1000;
         x.clearRect(0, 0, w, h);
+        if (el > 2.2) { c.remove(); return; } /* 1.4秒から薄くなり2.2秒で消える */
+        x.globalAlpha = Math.min(1, Math.max(0, (2.2 - el) / .8));
         P = P.filter(function (p) {
           p.vx *= Math.pow(.2, dt); if (p.vy < 0) p.vy *= Math.pow(.2, dt);
           p.vy = Math.min(p.vy + 620 * dt, 130 + p.s * 7);
