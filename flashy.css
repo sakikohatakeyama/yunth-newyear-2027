@@ -541,3 +541,6 @@ body{background:var(--r3);color:#fff}
 .it-of .dl{display:block;margin-bottom:.5em}
 /* 期間の吹き出し: 曜日と〜を数字の下端に揃える */
 .omk-ds dt{flex-wrap:wrap;align-content:center;align-items:baseline}
+/* おみくじ3行の左右の端を揃える(日付の行の幅に合わせた倍率) */
+.fv-ny .fv-omk__t small{font-size:1.924em;line-height:1.15}
+.fv-ny .fv-omk__t b{font-size:1.582em;line-height:1.25}
