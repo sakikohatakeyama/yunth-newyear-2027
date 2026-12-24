@@ -12,12 +12,18 @@
     end: J('2027-01-06T10:00'),      // 20%OFFクーポン・お年玉シートマスク 1/6 9:59 まで
     vcEnd: J('2027-01-05T10:00'),    // 生VC美白美容液のクーポン・お年玉は 1/5 9:59 まで
     omkEnd: J('2027-01-04T00:00'),   // 開運おみくじ 1/3 23:59 まで
+    c20b: J('2027-01-04T00:00'),     // 20%OFFクーポン①→②の切り替え
+    c20v: J('2027-01-04T19:00'),     // 20%OFFクーポン③(VC美容液のみ)の開始。終了は vcEnd
     dealS: J('2026-12-28T10:00'),    // 楽天スーパーDEAL 12/28 10:00 〜
     dealE: J('2027-01-04T10:00')     //                 〜 1/4 9:59
   };
 
   /* クーポン獲得URL。空('')のあいだはボタンを押せない */
-  var LINKS = { c20: '', fuku: '', boost: '', trial: '', diary: '' };
+  var LINKS = {
+    c20a: 'https://coupon.rakuten.co.jp/getCoupon?getkey=TlBPSy1JRVdPLTlOSkYtM1RHRg--&rt=',  // 20%OFF① 1/1 0:00〜1/3 23:59
+    c20b: 'https://coupon.rakuten.co.jp/getCoupon?getkey=Rzc0Mi1IR0FQLUhLR0ktWFdUUQ--&rt=',  // 20%OFF② 1/4 0:00〜1/6 9:59 (VC美容液以外)
+    c20v: 'https://coupon.rakuten.co.jp/getCoupon?getkey=T0FVTS1YWk41LUNQVUQtMUVBUw--&rt=',  // 20%OFF③ 1/4 19:00〜1/5 9:59 (VC美容液のみ)
+    fuku: '', boost: '', trial: '', diary: '' };
 
   var ITEM_URL = 'https://item.rakuten.co.jp/yunth/';
   var NOTE = '<p class="cp-note">※【公式】Yunth Store<span class="nw">楽天市場店で使用可能。</span></p>';
@@ -39,7 +45,7 @@
   var C20 = { t: 'c20', s: T.ny, e: T.end };
   var DEAL20 = { t: 'deal', v: 20, s: T.dealS, e: T.dealE };
   var ITEMS = [
-    ['10000000', '生VC美白' + S1 + '美容液' + QD + ' 1ml×28包', [{ t: 'c20', s: T.ny, e: T.vcEnd }, { t: 'deal', v: 20, s: T.vcEnd, e: T.end }], 'vc'],
+    ['10000000', '生VC美白' + S1 + '美容液' + QD + ' 1ml×28包', [{ t: 'c20', s: T.ny, e: T.c20b }, { t: 'c20', s: T.c20v, e: T.vcEnd, h: 1 }, { t: 'deal', v: 20, s: T.vcEnd, e: T.end }], 'vc'],
     ['yb-116-001', '生VA美容液' + QD + ' 1ml×28包', [C20], 1],
     ['yb-125-001', '生AZ美容液 1g×28包', [C20], 1],
     ['yb-126-001', '生PDRN' + S2 + '美容液 1ml×28包', [C20], 1],
@@ -104,11 +110,21 @@
     var st = state(s, e);
     if (st === 'end') return '';
     var ok = st === 'on' && LINKS[key];
-    return '<a class="btn btn--cp' + (ok ? '' : ' is-off') + '"' + (ok ? ' href="' + LINKS[key] + '" target="_blank" rel="noopener"' : ' aria-disabled="true"') + '>クーポンを獲得する</a>';
+    return '<a class="btn btn--cp' + (ok ? '' : ' is-off') + '"' + (ok ? ' href="' + LINKS[key].replace(/&/g, '&amp;') + '" target="_blank" rel="noopener"' : ' aria-disabled="true"') + '>クーポンを獲得する</a>';
+  }
+
+  /* 20%OFFクーポン: 1/3まで①だけ。1/4からは②(VC美容液以外)と③(VC美容液のみ)の2つ */
+  function c20Buttons() {
+    if (now() < T.c20b) return btn('c20a', T.ny, T.c20b) + '<p class="tk-re">1/4(月)0:00からは、<span class="nw">新しいクーポンの獲得が必要です。</span></p>';
+    if (now() >= T.end) return '';
+    var h = '<div class="tk-sp"><p class="tk-for">生VC美白' + S1 + '美容液' + QD + '<b>以外</b>の対象商品</p>' + btn('c20b', T.c20b, T.end) + '</div>';
+    if (now() < T.vcEnd) h += '<div class="tk-sp"><p class="tk-for">生VC美白' + S1 + '美容液' + QD + '<b>のみ</b></p><p class="tk-for__dt">' + span(T.c20v, T.vcEnd) + '</p>' +
+      (now() < T.c20v ? '<p class="btn btn--cp is-wait">1/4(月)19:00 スタート</p>' : btn('c20v', T.c20v, T.vcEnd)) + '</div>';
+    return h;
   }
 
   /* ── 描画 ── */
-  var mode = null;
+  var mode = null, phase = null;
   function render() {
     var t = now();
     mode = t < T.ny ? 'cd' : 'ny';
@@ -140,8 +156,7 @@
         '<p class="tk-v">' + off('20', '%') + '</p>' +
       '</div><div class="tk-bot">' +
         '<p class="tk-dt">' + span(T.ny, T.end) + '</p>' +
-        '<p class="tk-sub">生VC美白' + S1 + '美容液' + QD + 'は1/5(火)9:59まで</p>' + NOTE +
-        btn('c20', T.ny, T.end) +
+        '<p class="tk-sub">生VC美白' + S1 + '美容液' + QD + 'は1/5(火)9:59まで</p>' + NOTE + c20Buttons() +
       '</div>';
 
     /* 個別クーポン */
@@ -165,7 +180,7 @@
       var of;
       if (!o) of = '<span class="it-of is-end">終了しました</span>';
       else {
-        var sd = new Date(o.s + 9 * 3600000), soon = state(o.s, o.e) === 'soon' ? '<small>' + (sd.getUTCMonth() + 1) + '/' + sd.getUTCDate() + 'から</small>' : '';
+        var sd = new Date(o.s + 9 * 3600000), soon = state(o.s, o.e) === 'soon' ? '<small>' + (sd.getUTCMonth() + 1) + '/' + sd.getUTCDate() + (o.h ? ' ' + sd.getUTCHours() + ':' + pad(sd.getUTCMinutes()) : '') + 'から</small>' : '';
         var lb = o.t === 'c20' ? '20%OFFクーポン'
           : o.t === 'c57' ? '57%OFFクーポン'
           : '<small class="dl">楽天スーパーDEAL</small>ポイント' + o.v + '%還元';
@@ -181,7 +196,8 @@
   /* ── カウントダウン(1秒ごと) ── */
   function tick() {
     var t = now();
-    if ((t < T.ny ? 'cd' : 'ny') !== mode) render();
+    var ph = Object.keys(T).filter(function (k) { return t >= T[k]; }).length;
+    if (ph !== phase) { phase = ph; render(); }
     var target = mode === 'cd' ? T.ny : T.end;
     var lb = mode === 'cd' ? '2027年まで あと' : '20%OFFクーポン終了まで あと';
     var left = target - t;

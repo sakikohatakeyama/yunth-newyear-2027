@@ -267,3 +267,12 @@ body{background:var(--r3);color:#fff}
 
 /* FVの商品画像(中央=生VC美白美容液) */
 .fv-items{display:block;width:calc(100% + 16px);max-width:600px;height:auto;margin:18px auto 20px;position:relative;left:50%;transform:translateX(-50%)}
+
+/* 20%OFFクーポンの切り替え(1/4〜は2種類) */
+.tk-re{font-size:14px;line-height:1.55;margin-top:10px}
+.tk-sp{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(59,42,44,.3)}
+.tk-for{font-weight:700;font-size:17px;line-height:1.5}
+.tk-for b{color:var(--red);font-weight:700}
+.tk-for__dt{font-size:15px;margin-top:2px}
+.tk-sp .btn--cp{margin-top:8px}
+.btn--cp.is-wait{background:#3b2a2c;box-shadow:none;cursor:default}
