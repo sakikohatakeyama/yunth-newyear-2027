@@ -583,3 +583,6 @@ body{background:var(--r3);color:#fff}
 @media (max-width:1179px){html{scroll-padding-top:52px}}
 @media (min-width:1180px){.topbar{display:none}}
 @media (prefers-reduced-motion:reduce){.topbar{transition:none}}
+/* 1/4〜のクーポン欄: 「〜に使える」を大きく */
+.tk-for{font-size:clamp(17px,5.95vw,32px);line-height:1.35;white-space:nowrap;letter-spacing:-.01em}
+.tk-for__dt{margin-top:4px}
