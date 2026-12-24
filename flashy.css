@@ -572,3 +572,6 @@ body{background:var(--r3);color:#fff}
 .fv-cd .pk,.cd-band .cd--ny .pk{-webkit-mask:none;mask:none;clip-path:none;border-radius:6px}
 .fv-cd .pk{background:linear-gradient(#fff,#fff) center/calc(100% - 10px) calc(100% - 10px) no-repeat,var(--gold-grad)}
 .cd-band .cd--ny .pk{background:linear-gradient(#fff,#fff) center/calc(100% - 10px) calc(100% - 10px) no-repeat,linear-gradient(180deg,#d3152f,#a50d22)}
+/* 1/4〜のVC美容液クーポンの商品写真 */
+.tk-vc{display:block;width:min(56%,220px);margin:4px auto 12px}
+.tk-vc img{display:block;width:100%;height:auto;border-radius:6px}
