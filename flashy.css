@@ -491,3 +491,15 @@ body{background:var(--r3);color:#fff}
   .gift--p .g-p b{font-size:8.4vw}
   .gift--p .g-v{font-size:3.7vw}
 }
+/* 対象商品: PCも2個並び */
+.sec-items .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:600px){
+  .it-of{margin:18px 14px 0;padding-bottom:16px}
+  .it-of .off{font-size:min(41.5cqi,112px)}
+  .it-c{font-size:min(14cqi,32px)}
+  .it-of small:not(.dl){font-size:21px}
+  .it-of .dl{font-size:min(10.8cqi,24px)}
+  .it-nm{font-size:18px;margin-top:12px}
+  .it{padding-bottom:18px}
+  .mk{height:38px;font-size:19px;padding:0 12px;border-radius:9px;right:9px;top:9px}
+}
