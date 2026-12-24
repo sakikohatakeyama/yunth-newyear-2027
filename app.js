@@ -32,7 +32,8 @@
   /* 個別クーポン(写真つきの札) */
   var COUPONS = [
     { key: 'fuku', code: 'fukubukuro', name: 'Yunth 福袋 2027', off: ['35', '%'],
-      s: J('2026-12-26T10:00'), e: J('2027-01-15T10:00') },
+      s: J('2026-12-26T10:00'), e: J('2027-01-15T10:00'),
+      plus: '1/3(日)までのご注文に<span class="nw">開運おみくじを同梱</span><span class="nw">(先着3,000名様)</span>', plusEnd: T.omkEnd },
     { key: 'boost', code: 'yth-260', name: '美顔器 Deep Boost', off: ['7,809', '円'],
       s: J('2026-12-26T10:00'), e: J('2027-01-08T00:00'),
       plus: '生VC美白' + S1 + '美容液' + QD + '＋生VCシートマスク2枚<span class="nw">＋化粧水ミニをセットでお届け</span>',
@@ -160,7 +161,7 @@
       '</div>';
 
     /* 個別クーポン */
-    $('[data-coupons]').innerHTML = COUPONS.map(function (c) {
+    var card = function (c) {
       return '<div class="tk tk--item">' +
         '<a class="tk-img" href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener"><img src="images/' + c.code + '.webp?v=6" width="600" height="600" alt="" loading="lazy"></a>' +
         '<div class="tk-r">' +
@@ -172,7 +173,11 @@
           (c.note ? '<p class="tk-note">' + c.note + '</p>' : '') + NOTE +
           btn(c.key, c.s, c.e) +
         '</div></div>';
-    }).join('');
+    };
+    /* 福袋はおみくじと同じ欄([data-fuku])に出す。その欄がないページでは一覧に含める */
+    var fk = $('[data-fuku]'), isF = function (c) { return c.key === 'fuku'; };
+    if (fk) fk.innerHTML = COUPONS.filter(isF).map(card).join('');
+    $('[data-coupons]').innerHTML = COUPONS.filter(function (c) { return !(fk && isF(c)); }).map(card).join('');
 
     /* 対象商品 */
     $('[data-items]').innerHTML = ITEMS.map(function (it) {

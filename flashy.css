@@ -298,3 +298,9 @@ body{background:var(--r3);color:#fff}
 .fv-cd .fv-vis .fv-lead{margin-top:calc(var(--u) * 1.6)}
 .fv-cd .fv-vis .fv-ttl{margin-top:calc(var(--u) * 1)}
 .fv-cd .fv-vis .fv-dt{margin-top:calc(var(--u) * 1.4)}
+
+/* 福袋クーポン＋開運おみくじ(1つの欄) */
+.omk-fk{margin-bottom:24px}
+.omk-fk [data-fuku]{margin-top:20px}
+.omk-amp{margin:0 .12em;font-size:.8em}
+@media (max-width:699px){ .omk-fk{padding:52px 20px 0} }
