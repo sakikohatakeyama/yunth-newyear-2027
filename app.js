@@ -116,7 +116,7 @@
 
   /* 20%OFFクーポン: 1/3まで①だけ。1/4からは②(VC美容液以外)と③(VC美容液のみ)の2つ */
   function c20Buttons() {
-    if (now() < T.c20b) return btn('c20a', T.ny, T.c20b) + '<p class="tk-re">1/4(月)0:00からは、<span class="nw">新しいクーポンの獲得が必要です。</span></p>';
+    if (now() < T.c20b) return btn('c20a', T.ny, T.c20b);
     if (now() >= T.end) return '';
     var h = '<div class="tk-sp"><p class="tk-for">生VC美白' + S1 + '美容液' + QD + '<b>以外</b>の対象商品</p>' + btn('c20b', T.c20b, T.end) + '</div>';
     if (now() < T.vcEnd) h += '<div class="tk-sp"><p class="tk-for">生VC美白' + S1 + '美容液' + QD + '<b>のみ</b></p><p class="tk-for__dt">' + span(T.c20v, T.vcEnd) + '</p>' +
