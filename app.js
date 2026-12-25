@@ -129,7 +129,7 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
     if (now() < T.c20b) return btn('c20a', T.ny, T.c20b);
     if (now() >= T.end) return '';
     var vc = now() < T.vcEnd; /* VC美容液のクーポンがある間は上に出し、下を「その他」にする */
-    return (vc ? '<div class="tk-sp"><a class="tk-vc" href="' + ITEM_URL + '10000000/" target="_blank" rel="noopener"><img src="images/10000000.webp?v=6" width="600" height="600" alt="生VC美白美容液"></a><p class="tk-for">生VC美白' + S1 + '美容液' + QD + 'に使える</p><p class="tk-for__dt">' + span(T.c20v, T.vcEnd) + '</p>' + btn('c20v', T.c20v, T.vcEnd) + '</div>' : '') +
+    return (vc ? '<div class="tk-sp"><a class="tk-vc" href="' + ITEM_URL + '10000000/" target="_blank" rel="noopener"><img src="images/10000000.webp?v=7" width="600" height="600" alt="生VC美白美容液"></a><p class="tk-for">生VC美白' + S1 + '美容液' + QD + 'に使える</p><p class="tk-for__dt">' + span(T.c20v, T.vcEnd) + '</p>' + btn('c20v', T.c20v, T.vcEnd) + '</div>' : '') +
       '<div class="tk-sp"><p class="tk-for">' + (vc ? 'その他' : '') + '対象商品に使える</p><p class="tk-for__dt">' + span(T.c20b, T.end) + '</p>' + btn('c20b', T.c20b, T.end) + '</div>';
   }
 
@@ -193,7 +193,7 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
       var key = c.key, s = c.s, e = c.e;
       if (c.split) { if (t < c.split) e = c.split; else { s = c.split; key += '2'; } }
       return '<div class="tk tk--item' + (c.set || c.key === 'trial' ? ' tk--wide' : '') + ' tk--' + c.key + '"' + (c.key === 'trial' ? ' id="trial"' : '') + '>' +
-        '<a class="tk-img" href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener"><img src="images/' + c.code + '.webp?v=6" width="600" height="600" alt="" loading="lazy"></a>' +
+        '<a class="tk-img" href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener"><img src="images/' + c.code + '.webp?v=7" width="600" height="600" alt="" loading="lazy"></a>' +
         '<div class="tk-r">' +
           (c.lead && state(s, e) !== 'end' ? '<p class="st st--on">' + c.lead + '</p>' : badge(s, e)) +
           '<p class="tk-nm"><a href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener">' + c.name + '</a></p>' +
@@ -230,7 +230,7 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
       var of = '<span class="it-of' + (soon ? ' is-soon' : '') + '">' + soon + lb + '</span>';
       var mk = it[3] && state(T.ny, it[3] === 'vc' ? T.vcEnd : T.end) !== 'end' ? '<span class="mk">お年玉</span>' : '';
       return '<a class="it" href="' + ITEM_URL + it[0] + '/" target="_blank" rel="noopener">' +
-        '<span class="it-img"><img src="images/' + it[0] + '.webp?v=6" width="600" height="600" alt="" loading="lazy">' + mk + '</span>' +
+        '<span class="it-img"><img src="images/' + it[0] + '.webp?v=7" width="600" height="600" alt="" loading="lazy">' + mk + '</span>' +
         of + '<span class="it-nm">' + it[1].replace(/ ([^ <>]*\d[^ <>]*)$/, ' <span class="nw">$1</span>') + '</span></a>';
     }).join('');
   }
