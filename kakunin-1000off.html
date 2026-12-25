@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yunth 年末年始 2026-2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="flashy.css?v=76">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&display=swap">
+<style>
+/* おみくじ: 最大1,000円OFF（枚数をすぐ横に） */
+.omk-max{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;margin:14px 0 0;color:var(--pk);font-family:"Noto Sans JP",sans-serif;font-weight:700;line-height:1.1;white-space:nowrap}
+.omk-max__v{font-size:clamp(14px,4.5vw,29px)}
+.omk-max__v b{font-family:"Jost",sans-serif;font-weight:600;font-size:1.75em;letter-spacing:-.01em;margin:0 .04em}
+.omk-max__n{font-size:clamp(11px,3.55vw,21px);font-feature-settings:"palt";margin-left:.3em}
+.omk-pl .omk-hit{font-size:clamp(15px,5vw,24px);white-space:nowrap}
+</style>
+</head>
+<body class="is-cd">
+
+<div class="page">
+  <p class="warn">※予告なくサービス内容を変更させていただく場合がございます。</p>
+
+  <!-- ▼ 年末FV（12/31 23:59まで）: 1包ずつのカウントダウン -->
+  <header class="fv fv-cd only-cd">
+    <img class="fv-bg" src="images/fv-bg.webp?v=2" alt="Yunthの商品（生VC美白美容液、美顔器 Deep Boostほか）" width="1280" height="1920">
+    <canvas class="fx" aria-hidden="true"></canvas>
+    <div class="fv-vis">
+    <a class="fv-logo" href="https://www.rakuten.co.jp/yunth/"><img src="images/logo.png" alt="Yunth 楽天市場店トップへ" width="903" height="300"></a>
+    <p class="fv-lead">今年もありがとうございました。</p>
+    <h1 class="fv-ttl"><span class="yr">2026</span><span class="nm">COUNTDOWN</span></h1>
+    <p class="fv-dt" data-period="cd"></p>
+    </div>
+    <div class="cd" data-cd>
+      <p class="cd-lb" data-cd-lb></p>
+      <div class="cd-t" data-cd-t></div>
+    </div>
+  </header>
+
+  <!-- ▼ 年始FV（1/1 0:00から） -->
+  <header class="fv fv-ny only-ny">
+    <img class="fv-bg" src="images/fv-bg.webp?v=2" alt="Yunthの商品（生VC美白美容液、美顔器 Deep Boostほか）" width="1280" height="1920">
+    <canvas class="fx" aria-hidden="true"></canvas>
+    <div class="fv-vis">
+    <a class="fv-logo" href="https://www.rakuten.co.jp/yunth/"><img src="images/logo.png" alt="Yunth 楽天市場店トップへ" width="903" height="300"></a>
+    <p class="fv-lead">あけましておめでとうございます</p>
+    <h1 class="fv-ttl"><span class="nm">HAPPY NEW YEAR</span><span class="yr">2027</span></h1>
+    <p class="fv-dt" data-period="ny" data-until="end"></p>
+    </div>
+    <div class="fv-cp" data-until="end">
+      <p class="fv-cp__lb">対象商品に使える</p>
+      <p class="fv-cp__v"><span data-off="20,%"></span></p>
+      <p class="cp-note">※【公式】Yunth Store<span class="nw">楽天市場店で使用可能。</span></p>
+    </div>
+    <ul class="fv-gift" data-until="end">
+      <li><img class="g-i" src="images/gift-mask1.webp?v=2" alt="" width="640" height="480"><span class="g-p"><b>2,027</b>円以上で</span><span class="g-v">美白<sup>※1</sup>シートマスク<span class="g-n"><b>1</b>枚</span></span></li>
+      <li><img class="g-i" src="images/gift-mask3.webp?v=2" alt="" width="640" height="480"><span class="g-p"><b>8,888</b>円以上で</span><span class="g-v">美白<sup>※1</sup>シートマスク<span class="g-n"><b>3</b>枚</span></span></li>
+    </ul>
+    <p class="fv-omk"><span class="fv-omk__t"><small>先着<span class="nm-j">3,000</span>名様</small><span class="fv-omk__d"><span class="nm-j">1/1</span>〜<span class="nm-j">1/3</span> 店内全品のご注文に</span><b>開運おみくじを同梱</b></span><span class="fv-omk__i"><img src="images/omikuji-card.webp" alt="運試し！Yunth 開運くじ" width="1000" height="605"></span></p>
+  </header>
+  <!-- 20%OFF終了までのタイマー(FVとは別の枠) -->
+  <div class="cd-band only-ny" data-until="end">
+    <div class="cd cd--ny" data-cd>
+      <p class="cd-lb" data-cd-lb></p>
+      <div class="cd-t" data-cd-t></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ▼ クーポン -->
+    <section class="sec sec-cp" id="coupon" data-until="jan8" aria-labelledby="cpHead">
+      <p class="pre">獲得してからお買いもの</p>
+      <h2 class="h2" id="cpHead">年末年始クーポン</h2>
+      <div class="tk tk--main" data-coupon="c20"></div>
+      <div class="tks" data-coupons></div>
+      <p class="note">※クーポンは獲得が必要です。</p>
+    </section>
+
+    <!-- ▼ 開運おみくじ(支給バナー) -->
+    <section class="sec sec-omk" id="omikuji" data-until="fukuEnd" aria-labelledby="omkHead">
+      <!-- 福袋＋開運おみくじ: 支給バナーを元に組んだ1枚のバナー -->
+      <div class="omk-one">
+        <h2 class="omk-hd only-cd" id="omkHead"><a class="omk-lk" href="https://item.rakuten.co.jp/yunth/fukubukuro/" target="_blank" rel="noopener"><img src="images/omk-head.webp?v=3" alt="開運おみくじ A HAPPY NEW YEAR 先着3,000名様 Yunth 福袋に開運くじを同梱" width="1580" height="2044" loading="lazy"><span class="omk-cap">開運おみくじ付<b>福袋</b></span></a></h2>
+        <!-- 1/1〜: タイトルなしで福袋のサムネから始める。おみくじは全品対象なので下で別に案内 -->
+        <h2 class="omk-hd omk-hd--ny only-ny"><a class="omk-lk" href="https://item.rakuten.co.jp/yunth/fukubukuro/" target="_blank" rel="noopener"><img src="images/omk-head-ny.webp?v=2" alt="Yunth 福袋 開運くじ" width="1580" height="1479" loading="lazy"><span class="omk-cap">開運おみくじ付<b>福袋</b></span></a></h2>
+        <!-- 1/4〜: おみくじ終了後は福袋だけ -->
+        <h2 class="omk-hd omk-hd--fk"><a class="omk-lk" href="https://item.rakuten.co.jp/yunth/fukubukuro/" target="_blank" rel="noopener"><img src="images/fukubukuro.webp?v=6" alt="Yunth 福袋 2027" width="800" height="800" loading="lazy"></a></h2>
+        <div class="omk-mid">
+          <!-- 1/15 10:00〜: クーポンの上に帯で重ねる案内 -->
+          <p class="fin" data-fin hidden><span>キャンペーンは<span class="nw">終了しました</span></span></p>
+          <div class="omk-pl" data-fuku></div>
+          <p class="omk-all only-ny"><span class="omk-all__l">先着<span class="nm-j">3,000</span>名様</span><span class="omk-all__d">1/1<small>(金)</small>〜1/3<small>(日)</small>のご注文なら</span><b>店内全品</b><span class="omk-all__t">に開運おみくじ付き<span class="ex">！</span></span></p>
+          <p class="omk-try"><span>2027年の運試し<span class="ex">！</span></span></p>
+          <div class="omk-pl omk-kj">
+            <p class="omk-lead">全<b>4</b>種の<span class="nw">クーポンおみくじ</span></p>
+            <ul class="omk-sheep" aria-label="おみくじの種類">
+              <li><span>大吉</span></li><li><span>中吉</span></li><li><span>小吉</span></li><li><span class="sm">福来る賞</span></li>
+            </ul>
+            <p class="omk-hit">いずれかのクーポンが当たる<span class="ex">！</span></p>
+            <!-- 枚数は必ず金額のすぐ横に置く（弁護士確認済みの書き方） -->
+            <p class="omk-max"><span class="omk-max__v">最大<b>1,000</b>円OFF</span><span class="omk-max__n">（3,000枚中10枚）</span></p>
+          </div>
+        </div>
+        <dl class="omk-ds">
+          <div class="only-cd"><dt><span class="md">12/<b>26</b></span><small>(土)</small><i>〜</i><span class="md">12/<b>31</b></span><small>(木)</small></dt><dd><span>対象商品は</span><em>福袋のみ</em></dd></div>
+          <div><dt><span class="md">1/<b>1</b></span><small>(金)</small><i>〜</i><span class="md">1/<b>3</b></span><small>(日)</small></dt><dd><span>店内</span><em>全品対象<span class="ex">！</span></em></dd></div>
+        </dl>
+        <p class="omk-nt">なくなり次第終了。<span class="nw">商品お届け時に</span><span class="nw">おみくじが同梱されます。</span><br>対象期間内の1回のご注文につき、<span class="nw">1枚が同梱されます。</span><br>クーポンには有効期限があります。</p>
+      </div>
+    </section>
+
+    <!-- ▼ お年玉 -->
+    <section class="sec sec-gift" id="otoshidama" data-until="end" aria-labelledby="giftHead">
+      <p class="pre" data-gift-pre></p>
+      <h2 class="h2" id="giftHead">新年のお年玉プレゼント</h2>
+      <!-- ポチ袋から出ているシートマスク -->
+      <ul class="gift gift--p">
+        <li>
+          <div class="pochi"><img src="images/gift-mask1.webp?v=2" alt="美白シートマスク1枚" width="640" height="480" loading="lazy"><svg viewBox="0 0 210 250" aria-hidden="true"><g id="pochiF">
+<defs><linearGradient id="pcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc8c"/><stop offset=".5" stop-color="#c99234"/><stop offset="1" stop-color="#f7dc8c"/></linearGradient><linearGradient id="pcP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#fdf1de"/></linearGradient></defs>
+<path d="M5 4 L105 28 L205 4 V240 Q205 247 198 247 H12 Q5 247 5 240Z" fill="url(#pcP)"/>
+<path d="M5 4 L105 28 L205 4" fill="none" stroke="url(#pcG)" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="34.0" cy="82.1" r="7.4" fill="#e8344b"/><circle cx="43.4" cy="88.9" r="7.4" fill="#e8344b"/><circle cx="39.8" cy="100.0" r="7.4" fill="#e8344b"/><circle cx="28.2" cy="100.0" r="7.4" fill="#e8344b"/><circle cx="24.6" cy="88.9" r="7.4" fill="#e8344b"/><circle cx="34" cy="92" r="3.2" fill="#fff3c4"/><circle cx="50.0" cy="111.0" r="3.7" fill="#f3a6b4"/><circle cx="54.7" cy="114.5" r="3.7" fill="#f3a6b4"/><circle cx="52.9" cy="120.0" r="3.7" fill="#f3a6b4"/><circle cx="47.1" cy="120.0" r="3.7" fill="#f3a6b4"/><circle cx="45.3" cy="114.5" r="3.7" fill="#f3a6b4"/><circle cx="50" cy="116" r="1.6" fill="#fff3c4"/><circle cx="174.0" cy="123.9" r="6.0" fill="#f3a6b4"/><circle cx="181.7" cy="129.5" r="6.0" fill="#f3a6b4"/><circle cx="178.7" cy="138.5" r="6.0" fill="#f3a6b4"/><circle cx="169.3" cy="138.5" r="6.0" fill="#f3a6b4"/><circle cx="166.3" cy="129.5" r="6.0" fill="#f3a6b4"/><circle cx="174" cy="132" r="2.6" fill="#fff3c4"/><circle cx="181.0" cy="59.0" r="3.7" fill="#e8344b"/><circle cx="185.7" cy="62.5" r="3.7" fill="#e8344b"/><circle cx="183.9" cy="68.0" r="3.7" fill="#e8344b"/><circle cx="178.1" cy="68.0" r="3.7" fill="#e8344b"/><circle cx="176.3" cy="62.5" r="3.7" fill="#e8344b"/><circle cx="181" cy="64" r="1.6" fill="#fff3c4"/>
+<text x="105" y="74" text-anchor="middle" font-size="46" font-weight="800" fill="#b3081f" class="pochi-t">お</text><text x="105" y="122" text-anchor="middle" font-size="46" font-weight="800" fill="#b3081f" class="pochi-t">年</text><text x="105" y="170" text-anchor="middle" font-size="46" font-weight="800" fill="#b3081f" class="pochi-t">玉</text>
+<g fill="none" stroke-linecap="butt"><path d="M5 200H205M5 212H205" stroke="#d3122f" stroke-width="3.4"/><path d="M5 204.5H205V207.5H5Z" fill="url(#pcG)" stroke="none"/></g>
+<g fill="none" stroke-linecap="round"><g stroke="#d3122f" stroke-width="3.4"><path d="M105.0 206.0C62.4 164.6 33.3 189.2 46.8 207.1C58.0 222.8 84.8 216.1 105.0 206.0C125.2 216.1 152.0 222.8 163.2 207.1C176.7 189.2 147.6 164.6 105.0 206.0"/><path d="M105.0 206.0C93.8 221.7 82.6 232.9 71.4 241.8M105.0 206.0C116.2 221.7 127.4 232.9 138.6 241.8"/></g><g stroke="#d9a441" stroke-width="3"><path d="M105.0 206.0C69.3 171.2 44.8 191.9 56.1 206.9C65.5 220.1 88.1 214.5 105.0 206.0C121.9 214.5 144.5 220.1 153.9 206.9C165.2 191.9 140.7 171.2 105.0 206.0"/><path d="M105.0 206.0C95.6 219.2 86.2 228.6 76.8 236.1M105.0 206.0C114.4 219.2 123.8 228.6 133.2 236.1"/></g></g>
+<ellipse cx="105" cy="206" rx="8" ry="9.5" fill="#d3122f"/><ellipse cx="105" cy="206" rx="3.6" ry="9.5" fill="#e6bd5c"/>
+</g></svg></div>
+          <span class="g-p"><b>2,027</b>円以上で</span><span class="g-v">美白<sup>※1</sup>シートマスク<span class="g-n"><b>1</b>枚</span></span>
+        </li>
+        <li>
+          <div class="pochi"><img src="images/gift-fan3.webp?v=2" alt="美白シートマスク3枚" width="900" height="855" loading="lazy"><svg viewBox="0 0 210 250" aria-hidden="true"><use href="#pochiF"/></svg></div>
+          <span class="g-p"><b>8,888</b>円以上で</span><span class="g-v">美白<sup>※1</sup>シートマスク<span class="g-n"><b>3</b>枚</span></span>
+        </li>
+      </ul>
+      <p class="gift-dt" data-period="gift"></p>
+      <p class="note">対象商品一覧の<span class="mk-in">お年玉</span>マークの<span class="nw">商品が対象です。</span><span data-vc-until><br>生VC美白<sup>※1</sup>美容液<sup>＊</sup>は1/5(火)9:59までの<span class="nw">ご注文が対象です。</span></span></p>
+    </section>
+
+    <!-- ▼ 対象商品 -->
+    <section class="sec sec-items" id="items" aria-labelledby="itemHead">
+      <p class="pre">お得になる商品</p>
+      <h2 class="h2" id="itemHead">対象商品</h2>
+      <div class="grid" data-items></div>
+      <p class="note">※獲得ポイントには上限があります。<br>※ポケモン・トイ・ストーリー・<span class="nw">アナと雪の女王のコラボ商品は</span><br>お年玉シートマスクの対象外です。</p>
+    </section>
+  </main>
+
+  <section class="caution" id="caution">
+    <h2>ご注意</h2>
+    <ul>
+      <li>予告なくサービス内容を変更させていただく場合がございます。</li>
+      <li data-until="fukuEnd">クーポンは獲得が必要です。【公式】Yunth Store楽天市場店で使用可能です。内容と条件は各クーポンページ・商品ページをご確認ください。</li>
+      <li data-until="end">楽天スーパーDEALの獲得ポイントには上限があります。</li>
+      <li data-until="end">お年玉シートマスク<span class="omk-x">・開運おみくじ</span>は、ご注文の商品と一緒にお届けします。</li>
+    </ul>
+    <p class="anno">※1 メラニンの生成を抑え、しみ・そばかすを防ぐ　<span class="nw">※2 サーモン抽出物：DNA-Na(整肌)</span><br>＊医薬部外品 薬用ホワイトエッセンスPVC α／薬用VAセラム／薬用ホワイトニングローション VCP／薬用 モイストクリーム PVC</p>
+  </section>
+
+  <footer class="foot">
+    <a href="https://www.rakuten.co.jp/yunth/"><img src="images/logo.png" alt="Yunth" width="903" height="300" loading="lazy"></a>
+    <a class="btn btn--line" href="https://www.rakuten.co.jp/yunth/">Yunth 楽天市場店トップへ</a>
+    <a class="foot-law" href="https://www.rakuten.co.jp/yunth/info.html">特定商取引法に基づく表記</a>
+  </footer>
+</div>
+
+<!-- ▼ PC 両脇 -->
+<aside class="rail rail-l" aria-label="セール">
+  <a href="https://www.rakuten.co.jp/yunth/"><img class="rail-logo" src="images/logo.png" alt="Yunth 楽天市場店トップへ" width="903" height="300"></a>
+  <p class="rail-sign only-cd"><span>2026</span>COUNTDOWN</p>
+  <p class="rail-sign only-ny"><span>2027</span>HAPPY NEW YEAR</p>
+  <div class="rail-cd" data-until="end"><p data-cd-lb></p><p class="rail-cd__t" data-cd-mini></p></div>
+</aside>
+<aside class="rail rail-r" aria-label="メニュー">
+  <ul class="rail-nav">
+    <li data-until="jan8"><a href="#coupon">クーポン</a></li>
+    <li class="is-new"><a href="#trial">新規購入者限定<b><i>50%OFF</i>クーポン</b></a></li>
+    <li data-until="fukuEnd"><a href="#omikuji">福袋<span class="omk-x">＆開運おみくじ</span></a></li>
+    <li data-until="end"><a href="#otoshidama">お年玉プレゼント</a></li>
+    <li><a href="#items">対象商品</a></li>
+    <li><a href="#caution">ご注意</a></li>
+  </ul>
+  <a class="btn btn--red" href="#coupon" data-cp-link data-until="fukuEnd">クーポンを見る</a>
+</aside>
+
+<!-- ▼ SP 上部の固定ロゴ(FVのロゴが隠れたら出る) -->
+<div class="topbar"><a href="https://www.rakuten.co.jp/yunth/"><img src="images/logo.png" alt="Yunth 楽天市場店トップへ" width="903" height="300"></a></div>
+
+<!-- ▼ SP 下部バー -->
+<nav class="bar" data-until="fukuEnd" aria-label="カウントダウン">
+  <p class="bar-cd" data-until="end"><span data-cd-lb></span><b data-cd-mini></b></p>
+  <a class="bar-btn" href="#coupon" data-cp-link>クーポン</a>
+</nav>
+
+<script src="app.js?v=50"></script>
+<script src="fx.js?v=7"></script>
+</body>
+</html>
