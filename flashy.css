@@ -646,3 +646,9 @@ body{background:var(--r3);color:#fff}
 .is-over .bar{justify-content:center}
 .is-over .bar-btn{min-width:62%;text-align:center}
 .is-over .tks{margin-top:22px}
+/* 1/15 10:00〜: 終了案内だけの画面 */
+.is-fin .fv,.is-fin .warn,.is-fin main,.is-fin .caution,.is-fin .rail,.is-fin .topbar{display:none!important}
+.fin[hidden]{display:none}
+.is-fin .page{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.fin{padding:64px 16px 40px;text-align:center;color:#fff}
+.fin h1{font-size:clamp(23px,7vw,40px);font-weight:700;line-height:1.5}

@@ -138,7 +138,7 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
     /* 1/4 0:00〜: おみくじの案内を消して福袋だけにする */
     document.body.classList.toggle('is-omkend', t >= T.omkEnd);
     document.dispatchEvent(new CustomEvent('yunth:mode', { detail: mode }));
-    document.title = mode === 'cd' ? 'Yunth 2026 COUNTDOWN｜年末年始のお得' : 'Yunth 2027 HAPPY NEW YEAR｜新年のお得';
+    document.title = t >= T.fukuEnd ? 'Yunth｜キャンペーンは終了しました' : mode === 'cd' ? 'Yunth 2026 COUNTDOWN｜年末年始のお得' : 'Yunth 2027 HAPPY NEW YEAR｜新年のお得';
 
     $$('[data-off]').forEach(function (el) { var a = el.dataset.off.split(','); el.innerHTML = off(a[0], a[1]); });
     $$('[data-period="cd"]').forEach(function (el) { el.innerHTML = span(T.cdStart, T.ny); });
@@ -159,6 +159,9 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
     /* 終わった施策は表示から外す: data-until="end" なら T.end で消える */
     $$('[data-until]').forEach(function (el) { el.hidden = t >= T[el.dataset.until]; });
     $('[data-coupon="c20"]').hidden = t >= T.end;
+    /* 福袋クーポンも終わったら(1/15 10:00〜)「キャンペーンは終了しました」だけにする */
+    document.body.classList.toggle('is-fin', t >= T.fukuEnd);
+    $$('[data-fin]').forEach(function (el) { el.hidden = t < T.fukuEnd; });
     /* クーポン欄が終わったら(1/8〜)、クーポンボタンは福袋へ */
     $$('[data-cp-link]').forEach(function (a) { a.setAttribute('href', t >= T.jan8 ? '#omikuji' : '#coupon'); });
 
