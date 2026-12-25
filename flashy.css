@@ -671,8 +671,11 @@ body{background:var(--r3);color:#fff}
 .fv-ny .fv-omk .fv-omk__n .nw{font-size:1em;font-weight:inherit}
 
 /* おみくじ: 最大1,000円OFF（枚数をすぐ横に） */
-.omk-max{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;margin:14px 0 0;color:var(--pk);font-family:"Noto Sans JP",sans-serif;font-weight:700;line-height:1.1;white-space:nowrap}
-.omk-max__v{font-size:clamp(14px,4.5vw,29px)}
-.omk-max__v b{font-family:"Jost",sans-serif;font-weight:600;font-size:1.75em;letter-spacing:-.01em;margin:0 .04em}
-.omk-max__n{font-size:clamp(11px,3.55vw,21px);font-feature-settings:"palt";margin-left:.3em}
 .omk-pl .omk-hit{font-size:clamp(15px,5vw,24px);white-space:nowrap}
+.omk-max{display:flex;align-items:center;justify-content:center;margin:10px 0 0;color:var(--pk);font-family:"Noto Sans JP",sans-serif;font-weight:700;line-height:1;white-space:nowrap;font-size:clamp(42px,14vw,78px)}
+.omk-max b{font-family:"Jost",sans-serif;font-weight:600;font-size:1em;line-height:.86;letter-spacing:-.015em;margin:0 .05em 0 .08em}
+.omk-max__m{font-size:.36em;width:1em;white-space:normal;word-break:break-all;line-height:1.04}
+.omk-max__r{display:flex;flex-direction:column;align-items:flex-start;gap:.1em}
+.omk-max__n{font-size:.27em;font-feature-settings:"palt";letter-spacing:0;margin-left:-.1em}
+.omk-max__o{font-size:.335em;letter-spacing:0}
+.omk-max__o i{font-style:normal;font-size:.86em;font-feature-settings:"palt"}
