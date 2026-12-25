@@ -15,7 +15,9 @@
     c20b: J('2027-01-04T00:00'),     // 20%OFFクーポン①→②の切り替え
     c20v: J('2027-01-04T19:00'),     // 20%OFFクーポン③(VC美容液のみ)の開始。終了は vcEnd
     dealS: J('2026-12-28T10:00'),    // 楽天スーパーDEAL 12/28 10:00 〜
-    dealE: J('2027-01-04T10:00')     //                 〜 1/4 9:59
+    dealE: J('2027-01-04T10:00'),    //                 〜 1/4 9:59
+    jan8: J('2027-01-08T00:00'),     // Deep Boost・お試しサイズのクーポン 1/7 23:59 まで
+    fukuEnd: J('2027-01-15T10:00')   // 福袋クーポン 1/15 9:59 まで
   };
 
   /* クーポン獲得URL。空('')のあいだはボタンを押せない */
@@ -23,7 +25,11 @@
     c20a: 'https://coupon.rakuten.co.jp/getCoupon?getkey=TlBPSy1JRVdPLTlOSkYtM1RHRg--&rt=',  // 20%OFF① 1/1 0:00〜1/3 23:59
     c20b: 'https://coupon.rakuten.co.jp/getCoupon?getkey=Rzc0Mi1IR0FQLUhLR0ktWFdUUQ--&rt=',  // 20%OFF② 1/4 0:00〜1/6 9:59 (VC美容液以外)
     c20v: 'https://coupon.rakuten.co.jp/getCoupon?getkey=T0FVTS1YWk41LUNQVUQtMUVBUw--&rt=',  // 20%OFF③ 1/4 19:00〜1/5 9:59 (VC美容液のみ)
-    fuku: '', boost: '', trial: '' };
+    fuku: 'https://coupon.rakuten.co.jp/getCoupon?getkey=WERCUy1TTlVXLUhSOEYtRVpJSw--&rt=',  // 福袋35%OFF 12/26 10:00〜1/3 23:59
+    fuku2: 'https://coupon.rakuten.co.jp/getCoupon?getkey=N1lJWC03UldULVJVN1otSkhCOA--&rt=', // 福袋35%OFF 1/4 0:00〜1/15 9:59
+    boost: 'https://coupon.rakuten.co.jp/getCoupon?getkey=UkhNQi1EV0g4LU0zS1QtUFNTQw--&rt=', // Deep Boost 7,809円OFF 12/26 10:00〜1/7 23:59
+    trial: 'https://coupon.rakuten.co.jp/getCoupon?getkey=VDVDTy1MTjdNLUJMREItQzRUVg--&rt='  // お試しサイズ50%OFF 12/25 0:00〜1/7 23:59
+  };
 
   var ITEM_URL = 'https://item.rakuten.co.jp/yunth/';
   var NOTE = '<p class="cp-note">※【公式】Yunth Store<span class="nw">楽天市場店で使用可能。</span></p>';
@@ -32,14 +38,14 @@
   /* 個別クーポン(写真つきの札) */
   var COUPONS = [
     { key: 'fuku', code: 'fukubukuro', name: 'Yunth 福袋 2027', off: ['35', '%'],
-      s: J('2026-12-26T10:00'), e: J('2027-01-15T10:00'),
+      s: J('2026-12-26T10:00'), e: T.fukuEnd, split: T.omkEnd, /* split からは fuku2 のURL・期間 */
       plus: '<span class="pl-lim">先着<b>3,000</b>名様</span><br><span class="pl-one">1/3(日)までのご注文に開運おみくじを同梱！</span>', plusEnd: T.ny },
     { key: 'boost', code: 'yth-260', name: '美顔器 Deep Boost', off: ['7,809', '円'],
-      s: J('2026-12-26T10:00'), e: J('2027-01-08T00:00'),
+      s: J('2026-12-26T10:00'), e: T.jan8,
       plus: '生VC美白' + S1 + '美容液' + QD + '＋生VCシートマスク2枚<span class="nw">＋化粧水ミニをセットでお届け</span>',
       note: '※美顔器は1台です。' },
     { key: 'trial', code: 'y-101-p03', name: '生VC美白' + S1 + '美容液' + QD + ' お試しサイズ', off: ['50', '%'],
-      lead: '新規購入者限定' }
+      s: J('2026-12-25T00:00'), e: T.jan8, lead: '新規購入者限定' }
   ];
 
   /* 対象商品。o = お得の内容(順に表示し、いま開催中か次に始まるものを出す)、m = お年玉シートマスク対象 */
@@ -165,18 +171,21 @@
 
     /* 個別クーポン */
     var card = function (c) {
+      var key = c.key, s = c.s, e = c.e;
+      if (c.split) { if (t < c.split) e = c.split; else { s = c.split; key += '2'; } }
       return '<div class="tk tk--item tk--' + c.key + '"' + (c.key === 'trial' ? ' id="trial"' : '') + '>' +
         '<a class="tk-img" href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener"><img src="images/' + c.code + '.webp?v=6" width="600" height="600" alt="" loading="lazy"></a>' +
         '<div class="tk-r">' +
-          (c.s ? badge(c.s, c.e) : '<p class="st st--on">' + c.lead + '</p>') +
+          (c.lead && state(s, e) !== 'end' ? '<p class="st st--on">' + c.lead + '</p>' : badge(s, e)) +
           '<p class="tk-nm"><a href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener">' + c.name + '</a></p>' +
           '<p class="tk-v">' + off(c.off[0], c.off[1]) + '</p>' +
-          (c.s ? '<p class="tk-dt">' + span(c.s, c.e) + '</p>' : '') +
+          '<p class="tk-dt">' + span(s, e) + '</p>' +
           (c.plus && !(c.plusEnd && now() >= c.plusEnd) ? '<p class="tk-plus">' + c.plus + '</p>' : '') +
           (c.note ? '<p class="tk-note">' + c.note + '</p>' : '') + NOTE +
-          btn(c.key, c.s, c.e) +
+          btn(key, s, e) +
         '</div></div>';
     };
+    $$('.is-new').forEach(function (el) { el.hidden = t >= T.jan8; }); /* メニューの50%OFFも一緒に終了 */
     /* 福袋はおみくじと同じ欄([data-fuku])に出す。その欄がないページでは一覧に含める */
     var fk = $('[data-fuku]'), isF = function (c) { return c.key === 'fuku'; };
     if (fk) fk.innerHTML = COUPONS.filter(isF).map(card).join('');
