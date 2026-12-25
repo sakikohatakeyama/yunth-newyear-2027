@@ -192,18 +192,18 @@
     if (fk) fk.innerHTML = COUPONS.filter(isF).map(card).join('');
     $('[data-coupons]').innerHTML = COUPONS.filter(function (c) { return !(fk && isF(c)); }).map(card).join('');
 
-    /* 対象商品 */
-    $('[data-items]').innerHTML = ITEMS.map(function (it) {
-      var o = it[2].filter(function (x) { return state(x.s, x.e) !== 'end'; })[0];
-      var of;
-      if (!o) of = '<span class="it-of is-end">終了しました</span>';
-      else {
-        var sd = new Date(o.s + 9 * 3600000), soon = state(o.s, o.e) === 'soon' ? '<small>' + (sd.getUTCMonth() + 1) + '/' + sd.getUTCDate() + (o.h ? ' ' + sd.getUTCHours() + ':' + pad(sd.getUTCMinutes()) : '') + 'から</small>' : '';
-        var big = function (n, r1, r2) { return '<span class="off"><b>' + n + '</b><span class="off__r"><span class="off__u"><i class="p">' + r1 + '</i></span><span class="off__c">' + r2 + '</span></span></span>'; };
-        var lb = o.t === 'c20' ? big(20, '%OFF', 'クーポン')
-          : '<small class="dl">楽天スーパーDEAL</small>' + big(o.v, '%', '還元').replace('<span class="off">', '<span class="off off--pt"><span class="off__pt">ポイント</span>');
-        of = '<span class="it-of' + (soon ? ' is-soon' : '') + '">' + soon + lb + '</span>';
-      }
+    /* 対象商品。施策が終わった商品は一覧から外す(「終了しました」だと商品の販売終了に見えるため) */
+    var live = function (it) { return it[2].filter(function (x) { return state(x.s, x.e) !== 'end'; }); };
+    var shown = ITEMS.filter(function (it) { return live(it).length; });
+    $('#items').hidden = !shown.length;
+    $$('a[href="#items"]').forEach(function (a) { a.parentNode.hidden = !shown.length; });
+    $('[data-items]').innerHTML = shown.map(function (it) {
+      var o = live(it)[0];
+      var sd = new Date(o.s + 9 * 3600000), soon = state(o.s, o.e) === 'soon' ? '<small>' + (sd.getUTCMonth() + 1) + '/' + sd.getUTCDate() + (o.h ? ' ' + sd.getUTCHours() + ':' + pad(sd.getUTCMinutes()) : '') + 'から</small>' : '';
+      var big = function (n, r1, r2) { return '<span class="off"><b>' + n + '</b><span class="off__r"><span class="off__u"><i class="p">' + r1 + '</i></span><span class="off__c">' + r2 + '</span></span></span>'; };
+      var lb = o.t === 'c20' ? big(20, '%OFF', 'クーポン')
+        : '<small class="dl">楽天スーパーDEAL</small>' + big(o.v, '%', '還元').replace('<span class="off">', '<span class="off off--pt"><span class="off__pt">ポイント</span>');
+      var of = '<span class="it-of' + (soon ? ' is-soon' : '') + '">' + soon + lb + '</span>';
       var mk = it[3] && state(T.ny, it[3] === 'vc' ? T.vcEnd : T.end) !== 'end' ? '<span class="mk">お年玉</span>' : '';
       return '<a class="it" href="' + ITEM_URL + it[0] + '/" target="_blank" rel="noopener">' +
         '<span class="it-img"><img src="images/' + it[0] + '.webp?v=6" width="600" height="600" alt="" loading="lazy">' + mk + '</span>' +

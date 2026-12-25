@@ -592,3 +592,4 @@ body{background:var(--r3);color:#fff}
 @media (hover:hover){.omk-lk:hover img{opacity:.93}}
 .tk-more{margin:12px 0 0;text-align:center;line-height:1.4}
 .tk-more a{display:inline-block;padding:7px 6px;color:var(--pk);font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.sec-items[hidden],.rail-nav li[hidden]{display:none!important}
