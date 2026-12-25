@@ -42,7 +42,7 @@
       plus: '<span class="pl-lim">先着<b>3,000</b>名様</span><br><span class="pl-one">1/3(日)までのご注文に開運おみくじを同梱！</span>', plusEnd: T.ny },
     { key: 'boost', code: 'yth-260', name: '美顔器 Deep Boost', off: ['7,809', '円'],
       s: J('2026-12-26T10:00'), e: T.jan8,
-      plus: '生VC美白' + S1 + '美容液' + QD + '＋生VCシートマスク2枚<span class="nw">＋化粧水ミニ1個(18ml)をセットでお届け</span>',
+set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</span>', ''], ['set-mask', '生VC<span class="nw">シートマスク</span>', '<b>2</b>枚'], ['set-toner', '化粧水ミニ', '<b>1</b>個<small>(18ml)</small>']],
       note: '※美顔器は1台です。' },
     { key: 'trial', code: 'y-101-p03', name: '生VC美白' + S1 + '美容液' + QD + ' お試しサイズ', off: ['50', '%'],
       s: J('2026-12-25T00:00'), e: T.jan8, lead: '新規購入者限定' }
@@ -183,6 +183,9 @@
           '<p class="tk-nm"><a href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener">' + c.name + '</a></p>' +
           '<p class="tk-v">' + off(c.off[0], c.off[1]) + '</p>' +
           '<p class="tk-dt">' + span(s, e) + '</p>' +
+(c.set ? '</div><div class="tk-set"><p class="tk-set__h">3点をセットでお届け</p><ul>' + c.set.map(function (x) {
+            return '<li><img src="images/' + x[0] + '.webp?v=1" width="480" height="400" alt="" loading="lazy"><span>' + x[1] + '</span>' + (x[2] ? '<em>' + x[2] + '</em>' : '') + '</li>';
+          }).join('') + '</ul>' : '') +
           (c.plus && !(c.plusEnd && now() >= c.plusEnd) ? '<p class="tk-plus">' + c.plus + '</p>' : '') +
           (c.note ? '<p class="tk-note">' + c.note + '</p>' : '') + NOTE +
           btn(key, s, e) +
