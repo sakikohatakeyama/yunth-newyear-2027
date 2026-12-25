@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=6">
-<link rel="stylesheet" href="flashy.css?v=73">
+<link rel="stylesheet" href="flashy.css?v=74">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&display=swap">
 </head>
 <body class="is-cd">
@@ -76,6 +76,8 @@
     <section class="sec sec-omk" id="omikuji" data-until="fukuEnd" aria-labelledby="omkHead">
       <!-- 福袋＋開運おみくじ: 支給バナーを元に組んだ1枚のバナー -->
       <div class="omk-one">
+        <!-- 1/15 10:00〜: バナーを薄いグレーにして重ねる案内 -->
+        <p class="fin" data-fin hidden><span>キャンペーンは<span class="nw">終了しました</span></span></p>
         <h2 class="omk-hd only-cd" id="omkHead"><a class="omk-lk" href="https://item.rakuten.co.jp/yunth/fukubukuro/" target="_blank" rel="noopener"><img src="images/omk-head.webp?v=3" alt="開運おみくじ A HAPPY NEW YEAR 先着3,000名様 Yunth 福袋に開運くじを同梱" width="1580" height="2044" loading="lazy"><span class="omk-cap">開運おみくじ付<b>福袋</b></span></a></h2>
         <!-- 1/1〜: タイトルなしで福袋のサムネから始める。おみくじは全品対象なので下で別に案内 -->
         <h2 class="omk-hd omk-hd--ny only-ny"><a class="omk-lk" href="https://item.rakuten.co.jp/yunth/fukubukuro/" target="_blank" rel="noopener"><img src="images/omk-head-ny.webp?v=2" alt="Yunth 福袋 開運くじ" width="1580" height="1479" loading="lazy"><span class="omk-cap">開運おみくじ付<b>福袋</b></span></a></h2>
@@ -184,13 +186,7 @@
   <a class="bar-btn" href="#coupon" data-cp-link>クーポン</a>
 </nav>
 
-<!-- ▼ すべて終了後（1/15 10:00から）: ページをグレーにして上に重ねる案内 -->
-<div class="fin" data-fin role="dialog" aria-modal="true" aria-labelledby="finHead" hidden>
-  <p class="fin-t" id="finHead">キャンペーンは<span class="nw">終了しました</span></p>
-  <a class="btn btn--line" href="https://www.rakuten.co.jp/yunth/">Yunth 楽天市場店トップへ</a>
-</div>
-
-<script src="app.js?v=48"></script>
+<script src="app.js?v=49"></script>
 <script src="fx.js?v=7"></script>
 </body>
 </html>

@@ -161,10 +161,10 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
     /* 終わった施策は表示から外す: data-until="end" なら T.end で消える */
     $$('[data-until]').forEach(function (el) { el.hidden = t >= T[el.dataset.until]; });
     $('[data-coupon="c20"]').hidden = t >= T.end;
-    /* 福袋クーポンも終わったら、グレーにした上に「キャンペーンは終了しました」を重ねる(下は押せない) */
+    /* 福袋クーポンも終わったら、福袋のバナーだけグレーにした上に「キャンペーンは終了しました」を重ねる(下は押せない) */
     var fin = real() >= T.fukuEnd;
     document.body.classList.toggle('is-fin', fin);
-    $$('.page,.rail,.topbar,.bar').forEach(function (el) { el.inert = fin; });
+    $$('.omk-hd,.omk-mid').forEach(function (el) { el.inert = fin; });
     $$('[data-fin]').forEach(function (el) { el.hidden = !fin; });
     /* クーポン欄が終わったら(1/8〜)、クーポンボタンは福袋へ */
     $$('[data-cp-link]').forEach(function (a) { a.setAttribute('href', t >= T.jan8 ? '#omikuji' : '#coupon'); });
