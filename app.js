@@ -166,6 +166,9 @@
         (t < T.c20b ? '<p class="tk-dt">' + span(T.ny, T.c20b) + '</p>' : '') + NOTE + c20Buttons() +
       '</div>';
 
+    /* 生VC美白美容液のお年玉が終わったら(1/5 10:00〜)、その案内文も消す */
+    $$('[data-vc-until]').forEach(function (el) { el.hidden = t >= T.vcEnd; });
+
     /* 「開運おみくじ付福袋」はおみくじ終了後(1/4〜)は出さない */
     $$('.omk-cap').forEach(function (el) { el.hidden = now() >= T.omkEnd; });
 
