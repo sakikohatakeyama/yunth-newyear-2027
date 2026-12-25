@@ -615,12 +615,22 @@ body{background:var(--r3);color:#fff}
 .tk-set li em b{font-family:"Jost",sans-serif;font-weight:600;font-size:1.5em;line-height:1}
 .tk-set li em small{font-size:.85em}
 .tk--boost .tk-set .btn{font-size:17px;padding:13px 8px}
+/* 枠は20%OFFクーポンと同じ形: 左右に切り込み＋横の点線(セットの上) */
+.tk--boost{--n:13px}
+.tk--boost .tk-img,.tk--boost .tk-r{border-top-width:5px}
+.tk--boost .tk-r::before{display:none}
+.tk-set{border-bottom-width:5px;margin-top:-1px;padding-top:18px;-webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) right/51% 100% no-repeat}
+.tk-set::before{content:"";position:absolute;left:calc(var(--n) + 6px);right:calc(var(--n) + 6px);top:0;border-top:2px dashed rgba(185,141,69,.55)}
 @media (min-width:600px){
-  .tk--boost .tk-img{-webkit-mask:radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000);mask:radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000)}
-  .tk--boost .tk-r{-webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000);mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000)}
+  .tk--boost .tk-img{padding:16px 0 16px 20px;-webkit-mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000);mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000)}
+  .tk--boost .tk-r{-webkit-mask:radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000);mask:radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000)}
 }
 @media (max-width:599px){
-  .tk-set{padding:2px 14px 18px}
+  .tk--boost .tk-img{-webkit-mask:none;mask:none;padding-bottom:0}
+  .tk--boost .tk-r{border-top:none;margin-top:-1px;-webkit-mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}
+}
+@media (max-width:599px){
+  .tk-set{padding:16px 14px 18px}
   .tk-set ul{gap:12px}
   .tk-set li{padding:6px 2px 10px}
   .tk-set li+li::before{left:-6px;width:20px;height:20px;font-size:18px;line-height:18px}
