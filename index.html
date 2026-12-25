@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=6">
-<link rel="stylesheet" href="flashy.css?v=72">
+<link rel="stylesheet" href="flashy.css?v=73">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&display=swap">
 </head>
 <body class="is-cd">
@@ -61,11 +61,6 @@
       <div class="cd-t" data-cd-t></div>
     </div>
   </div>
-
-  <!-- ▼ すべて終了後（1/15 10:00から）はこの案内だけ -->
-  <section class="fin" data-fin hidden>
-    <h1>キャンペーンは<span class="nw">終了しました</span></h1>
-  </section>
 
   <main>
     <!-- ▼ クーポン -->
@@ -189,7 +184,13 @@
   <a class="bar-btn" href="#coupon" data-cp-link>クーポン</a>
 </nav>
 
-<script src="app.js?v=47"></script>
+<!-- ▼ すべて終了後（1/15 10:00から）: ページをグレーにして上に重ねる案内 -->
+<div class="fin" data-fin role="dialog" aria-modal="true" aria-labelledby="finHead" hidden>
+  <p class="fin-t" id="finHead">キャンペーンは<span class="nw">終了しました</span></p>
+  <a class="btn btn--line" href="https://www.rakuten.co.jp/yunth/">Yunth 楽天市場店トップへ</a>
+</div>
+
+<script src="app.js?v=48"></script>
 <script src="fx.js?v=7"></script>
 </body>
 </html>
