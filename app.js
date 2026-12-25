@@ -13,7 +13,7 @@
     vcEnd: J('2027-01-05T10:00'),    // 生VC美白美容液のクーポン・お年玉は 1/5 9:59 まで
     omkEnd: J('2027-01-04T00:00'),   // 開運おみくじ 1/3 23:59 まで
     c20b: J('2027-01-04T00:00'),     // 20%OFFクーポン①→②の切り替え
-    c20v: J('2027-01-04T19:00'),     // 20%OFFクーポン③(VC美容液のみ)の開始。終了は vcEnd
+    c20v: J('2027-01-04T00:00'),     // 20%OFFクーポン③(VC美容液のみ)の開始。終了は vcEnd
     dealS: J('2026-12-28T10:00'),    // 楽天スーパーDEAL 12/28 10:00 〜
     dealE: J('2027-01-04T10:00'),    //                 〜 1/4 9:59
     jan8: J('2027-01-08T00:00'),     // Deep Boost・お試しサイズのクーポン 1/7 23:59 まで
@@ -24,7 +24,7 @@
   var LINKS = {
     c20a: 'https://coupon.rakuten.co.jp/getCoupon?getkey=TlBPSy1JRVdPLTlOSkYtM1RHRg--&rt=',  // 20%OFF① 1/1 0:00〜1/3 23:59
     c20b: 'https://coupon.rakuten.co.jp/getCoupon?getkey=Rzc0Mi1IR0FQLUhLR0ktWFdUUQ--&rt=',  // 20%OFF② 1/4 0:00〜1/6 9:59 (VC美容液以外)
-    c20v: 'https://coupon.rakuten.co.jp/getCoupon?getkey=T0FVTS1YWk41LUNQVUQtMUVBUw--&rt=',  // 20%OFF③ 1/4 19:00〜1/5 9:59 (VC美容液のみ)
+    c20v: 'https://coupon.rakuten.co.jp/getCoupon?getkey=T0FVTS1YWk41LUNQVUQtMUVBUw--&rt=',  // 20%OFF③ 1/4 0:00〜1/5 9:59 (VC美容液のみ)
     fuku: 'https://coupon.rakuten.co.jp/getCoupon?getkey=WERCUy1TTlVXLUhSOEYtRVpJSw--&rt=',  // 福袋35%OFF 12/26 10:00〜1/3 23:59
     fuku2: 'https://coupon.rakuten.co.jp/getCoupon?getkey=N1lJWC03UldULVJVN1otSkhCOA--&rt=', // 福袋35%OFF 1/4 0:00〜1/15 9:59
     boost: 'https://coupon.rakuten.co.jp/getCoupon?getkey=UkhNQi1EV0g4LU0zS1QtUFNTQw--&rt=', // Deep Boost 7,809円OFF 12/26 10:00〜1/7 23:59
@@ -42,7 +42,7 @@
       plus: '<span class="pl-lim">先着<b>3,000</b>名様</span><br><span class="pl-one">1/3(日)までのご注文に開運おみくじを同梱！</span>', plusEnd: T.ny },
     { key: 'boost', code: 'yth-260', name: '美顔器 Deep Boost', off: ['7,809', '円'],
       s: J('2026-12-26T10:00'), e: T.jan8,
-      plus: '生VC美白' + S1 + '美容液' + QD + '＋生VCシートマスク2枚<span class="nw">＋化粧水ミニをセットでお届け</span>',
+      plus: '生VC美白' + S1 + '美容液' + QD + '＋生VCシートマスク2枚<span class="nw">＋化粧水ミニ1個(18ml)をセットでお届け</span>',
       note: '※美顔器は1台です。' },
     { key: 'trial', code: 'y-101-p03', name: '生VC美白' + S1 + '美容液' + QD + ' お試しサイズ', off: ['50', '%'],
       s: J('2026-12-25T00:00'), e: T.jan8, lead: '新規購入者限定' }
@@ -183,6 +183,7 @@
           (c.plus && !(c.plusEnd && now() >= c.plusEnd) ? '<p class="tk-plus">' + c.plus + '</p>' : '') +
           (c.note ? '<p class="tk-note">' + c.note + '</p>' : '') + NOTE +
           btn(key, s, e) +
+          (c.key === 'fuku' ? '<p class="tk-more"><a href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener">福袋の商品ページを見る</a></p>' : '') +
         '</div></div>';
     };
     $$('.is-new').forEach(function (el) { el.hidden = t >= T.jan8; }); /* メニューの50%OFFも一緒に終了 */
