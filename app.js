@@ -183,7 +183,7 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
           '<p class="tk-nm"><a href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener">' + c.name + '</a></p>' +
           '<p class="tk-v">' + off(c.off[0], c.off[1]) + '</p>' +
           '<p class="tk-dt">' + span(s, e) + '</p>' +
-(c.set ? '</div><div class="tk-set"><p class="tk-set__h">3点をセットでお届け</p><ul>' + c.set.map(function (x) {
+(c.set ? '</div><div class="tk-set"><p class="tk-set__h">特別セット</p><ul>' + c.set.map(function (x) {
             return '<li><img src="images/' + x[0] + '.webp?v=1" width="480" height="400" alt="" loading="lazy"><span>' + x[1] + '</span>' + (x[2] ? '<em>' + x[2] + '</em>' : '') + '</li>';
           }).join('') + '</ul>' : '') +
           (c.plus && !(c.plusEnd && now() >= c.plusEnd) ? '<p class="tk-plus">' + c.plus + '</p>' : '') +
