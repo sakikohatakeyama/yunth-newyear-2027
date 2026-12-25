@@ -600,9 +600,9 @@ body{background:var(--r3);color:#fff}
 .sec-gift .mk-in{font-size:1em;padding:1px 10px}
 
 /* 美顔器: セットの3点を写真つきで下に全幅で並べる */
-.tk--boost .tk-img,.tk--boost .tk-r{border-bottom:none}
-.tk--boost .tk-r{padding-bottom:18px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.tk--boost .tk-dt{width:100%}
+.tk--wide .tk-img,.tk--wide .tk-r{border-bottom:none}
+.tk--wide .tk-r{padding-bottom:18px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.tk--wide .tk-dt{width:100%}
 .tk-set{grid-column:1/-1;position:relative;z-index:1;margin-top:-3px;background:#fff;border-bottom:4px solid #e2b75e;padding:4px 20px 22px;text-align:center}
 .tk-set__h{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 12px;font-weight:700;font-size:clamp(18px,5.2vw,24px);line-height:1.4;color:var(--r2);white-space:nowrap}
 .tk-set ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0 0 14px;padding:0;list-style:none}
@@ -613,20 +613,20 @@ body{background:var(--r3);color:#fff}
 .tk-set li em{font-style:normal;font-weight:700;font-size:17px;color:var(--r2)}
 .tk-set li em b{font-family:"Jost",sans-serif;font-weight:600;font-size:1.5em;line-height:1}
 .tk-set li em small{font-size:.85em}
-.tk--boost .tk-set .btn{font-size:17px;padding:13px 8px}
+.tk--wide .tk-set .btn{font-size:17px;padding:13px 8px}
 /* 枠は20%OFFクーポンと同じ形: 左右に切り込み＋横の点線(セットの上) */
-.tk--boost{--n:13px}
-.tk--boost .tk-img,.tk--boost .tk-r{border-top-width:5px}
-.tk--boost .tk-r::before{display:none}
+.tk--wide{--n:13px}
+.tk--wide .tk-img,.tk--wide .tk-r{border-top-width:5px}
+.tk--wide .tk-r::before{display:none}
 .tk-set{border-bottom-width:5px;margin-top:-1px;padding-top:18px;-webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) right/51% 100% no-repeat}
 .tk-set::before{content:"";position:absolute;left:calc(var(--n) + 6px);right:calc(var(--n) + 6px);top:0;border-top:2px dashed rgba(185,141,69,.55)}
 @media (min-width:600px){
-  .tk--boost .tk-img{padding:16px 0 16px 20px;-webkit-mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000);mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000)}
-  .tk--boost .tk-r{-webkit-mask:radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000);mask:radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000)}
+  .tk--wide .tk-img{padding:16px 0 16px 20px;-webkit-mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000);mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000)}
+  .tk--wide .tk-r{-webkit-mask:radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000);mask:radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000)}
 }
 @media (max-width:599px){
-  .tk--boost .tk-img{-webkit-mask:none;mask:none;padding-bottom:0}
-  .tk--boost .tk-r{border-top:none;margin-top:-1px;-webkit-mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}
+  .tk--wide .tk-img{-webkit-mask:none;mask:none;padding-bottom:0}
+  .tk--wide .tk-r{border-top:none;margin-top:-1px;-webkit-mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}
 }
 @media (max-width:599px){
   .tk-set{padding:16px 14px 18px}
@@ -636,3 +636,7 @@ body{background:var(--r3);color:#fff}
   .tk-set li span{font-size:clamp(11.5px,3.5vw,17px)}
   .tk-set li em{font-size:clamp(12px,3.6vw,17px)}
 }
+/* 50%OFFも同じ形(金色の背景はそのまま) */
+.tk--trial .tk-set{border-color:#c08a2c;background:linear-gradient(100deg,#fbe6a6 30%,#fff6d6 64%,#f3cf74)}
+.tk--trial .tk-set::before{border-color:rgba(140,90,20,.6)}
+@media (max-width:599px){ .tk--trial .tk-img,.tk--trial .tk-r,.tk--trial .tk-set{background:linear-gradient(90deg,#fbe6a6,#fff6d6 45%,#f3cf74)} }

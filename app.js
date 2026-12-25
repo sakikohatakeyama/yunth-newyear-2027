@@ -176,7 +176,7 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
     var card = function (c) {
       var key = c.key, s = c.s, e = c.e;
       if (c.split) { if (t < c.split) e = c.split; else { s = c.split; key += '2'; } }
-      return '<div class="tk tk--item tk--' + c.key + '"' + (c.key === 'trial' ? ' id="trial"' : '') + '>' +
+      return '<div class="tk tk--item' + (c.set || c.key === 'trial' ? ' tk--wide' : '') + ' tk--' + c.key + '"' + (c.key === 'trial' ? ' id="trial"' : '') + '>' +
         '<a class="tk-img" href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener"><img src="images/' + c.code + '.webp?v=6" width="600" height="600" alt="" loading="lazy"></a>' +
         '<div class="tk-r">' +
           (c.lead && state(s, e) !== 'end' ? '<p class="st st--on">' + c.lead + '</p>' : badge(s, e)) +
@@ -185,7 +185,7 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
           '<p class="tk-dt">' + span(s, e) + '</p>' +
 (c.set ? '</div><div class="tk-set"><p class="tk-set__h">特別セット</p><ul>' + c.set.map(function (x) {
             return '<li><img src="images/' + x[0] + '.webp?v=1" width="480" height="400" alt="" loading="lazy"><span>' + x[1] + '</span>' + (x[2] ? '<em>' + x[2] + '</em>' : '') + '</li>';
-          }).join('') + '</ul>' : '') +
+          }).join('') + '</ul>' : c.key === 'trial' ? '</div><div class="tk-set">' : '') +
           (c.plus && !(c.plusEnd && now() >= c.plusEnd) ? '<p class="tk-plus">' + c.plus + '</p>' : '') +
           (c.note ? '<p class="tk-note">' + c.note + '</p>' : '') + NOTE +
           btn(key, s, e) +
