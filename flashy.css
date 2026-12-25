@@ -640,3 +640,9 @@ body{background:var(--r3);color:#fff}
 .tk--trial .tk-set{border-color:#c08a2c;background:linear-gradient(100deg,#fbe6a6 30%,#fff6d6 64%,#f3cf74)}
 .tk--trial .tk-set::before{border-color:rgba(140,90,20,.6)}
 @media (max-width:599px){ .tk--trial .tk-img,.tk--trial .tk-r,.tk--trial .tk-set{background:linear-gradient(90deg,#fbe6a6,#fff6d6 45%,#f3cf74)} }
+
+/* 終わった施策を消す */
+[data-until][hidden],[data-coupon][hidden]{display:none!important}
+.is-over .bar{justify-content:center}
+.is-over .bar-btn{min-width:62%;text-align:center}
+.is-over .tks{margin-top:22px}

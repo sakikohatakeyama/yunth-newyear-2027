@@ -156,6 +156,12 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
       r.className = 'is-' + st;
     });
 
+    /* 終わった施策は表示から外す: data-until="end" なら T.end で消える */
+    $$('[data-until]').forEach(function (el) { el.hidden = t >= T[el.dataset.until]; });
+    $('[data-coupon="c20"]').hidden = t >= T.end;
+    /* クーポン欄が終わったら(1/8〜)、クーポンボタンは福袋へ */
+    $$('[data-cp-link]').forEach(function (a) { a.setAttribute('href', t >= T.jan8 ? '#omikuji' : '#coupon'); });
+
     /* メインの20%OFFクーポン */
     $('[data-coupon="c20"]').innerHTML =
       '<div class="tk-top">' + badge(T.ny, T.end) +
@@ -195,8 +201,9 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
     $$('.is-new').forEach(function (el) { el.hidden = t >= T.jan8; }); /* メニューの50%OFFも一緒に終了 */
     /* 福袋はおみくじと同じ欄([data-fuku])に出す。その欄がないページでは一覧に含める */
     var fk = $('[data-fuku]'), isF = function (c) { return c.key === 'fuku'; };
-    if (fk) fk.innerHTML = COUPONS.filter(isF).map(card).join('');
-    $('[data-coupons]').innerHTML = COUPONS.filter(function (c) { return !(fk && isF(c)); }).map(card).join('');
+    var onSale = COUPONS.filter(function (c) { return state(c.s, c.e) !== 'end'; });
+    if (fk) fk.innerHTML = onSale.filter(isF).map(card).join('');
+    $('[data-coupons]').innerHTML = onSale.filter(function (c) { return !(fk && isF(c)); }).map(card).join('');
 
     /* 対象商品。施策が終わった商品は一覧から外す(「終了しました」だと商品の販売終了に見えるため) */
     var live = function (it) { return it[2].filter(function (x) { return state(x.s, x.e) !== 'end'; }); };
