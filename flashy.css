@@ -593,3 +593,8 @@ body{background:var(--r3);color:#fff}
 .tk-more{margin:12px 0 0;text-align:center;line-height:1.4}
 .tk-more a{display:inline-block;padding:7px 6px;color:var(--pk);font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px}
 .sec-items[hidden],.rail-nav li[hidden]{display:none!important}
+
+/* お年玉の日付と案内文を大きく */
+.sec-gift .gift-dt{font-size:clamp(19px,6.3vw,36px);white-space:nowrap}
+.sec-gift .note{font-size:clamp(14.5px,4.6vw,20px);line-height:1.75;color:#fff}
+.sec-gift .mk-in{font-size:1em;padding:1px 10px}
