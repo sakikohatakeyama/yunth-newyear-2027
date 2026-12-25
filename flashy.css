@@ -646,9 +646,9 @@ body{background:var(--r3);color:#fff}
 .is-over .bar{justify-content:center}
 .is-over .bar-btn{min-width:62%;text-align:center}
 .is-over .tks{margin-top:22px}
-/* 1/15 10:00〜: 福袋の写真の上に終了の案内を帯で重ねる */
-.omk-one{position:relative}
-.fin{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;margin:0;padding:46% 0 0;border-radius:inherit;text-align:center;color:#fff;pointer-events:none}
+/* 1/15 10:00〜: 福袋クーポンの上に終了の案内を帯で重ねる */
+.omk-mid{position:relative}
+.fin{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;margin:0;padding:0;border-radius:inherit;text-align:center;color:#fff;pointer-events:none}
 .fin[hidden]{display:none}
-.fin>span{transform:translateY(-50%);width:100%;padding:.5em 0;background:rgba(70,70,70,.62);font-size:clamp(28px,8.4vw,40px);font-weight:700;line-height:1.45;}
+.fin>span{transform:translateY(-53px);width:100%;padding:.42em 0;background:rgba(70,70,70,.8);font-size:clamp(28px,8.4vw,40px);font-weight:700;line-height:1.45;}
 .is-fin [data-fuku] .st,.is-fin [data-fuku] .btn--cp,.is-fin .bar,.is-fin .rail .btn,.is-fin .caution [data-until]{display:none}

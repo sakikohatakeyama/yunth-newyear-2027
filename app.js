@@ -161,7 +161,7 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
     /* 終わった施策は表示から外す: data-until="end" なら T.end で消える */
     $$('[data-until]').forEach(function (el) { el.hidden = t >= T[el.dataset.until]; });
     $('[data-coupon="c20"]').hidden = t >= T.end;
-    /* 福袋クーポンも終わったら、福袋の写真の上に「キャンペーンは終了しました」の帯を重ねる(クーポンのボタンは消す) */
+    /* 福袋クーポンも終わったら、福袋クーポンの上に「キャンペーンは終了しました」の帯を重ねる(クーポンのボタンは消す) */
     var fin = real() >= T.fukuEnd;
     document.body.classList.toggle('is-fin', fin);
     $$('[data-fin]').forEach(function (el) { el.hidden = !fin; });
