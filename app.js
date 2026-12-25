@@ -37,9 +37,12 @@
 
   /* 個別クーポン(写真つきの札) */
   var COUPONS = [
-    { key: 'fuku', code: 'fukubukuro', name: 'Yunth 福袋 2027', off: ['35', '%'],
+    { key: 'fuku', code: 'fukubukuro', name: 'Yunth 福袋 2027',
+      /* 「35%OFF」は出さない(割引前の価格で売る期間がないため。弁護士確認)。クーポン利用後の価格で書く */
+      price: '<div class="pr"><p class="pr-l">クーポン<sup>※</sup>利用で</p><p class="pr-r"><span>IRODORI</span><b>8,808</b><small>円（税込）</small></p><p class="pr-r"><span>MIZORE</span><b>10,192</b><small>円（税込）</small></p></div>',
+      next: '1/4(月)からも同じ価格で<span class="nw">ご購入いただけます</span><br><span class="nw">（クーポン期間：</span><span class="nw">1/4(月)0:00〜1/15(金)9:59）。</span>',
       s: J('2026-12-26T10:00'), e: T.fukuEnd, split: T.omkEnd, /* split からは fuku2 のURL・期間 */
-      plus: '<span class="pl-lim">先着<b>3,000</b>名様</span><br><span class="pl-one">1/3(日)までのご注文に開運おみくじを同梱！</span>', plusEnd: T.ny },
+      plus: '<span class="pl-lim">先着<b>3,000</b>枚</span><br><span class="pl-one">1/3(日)までのご注文に開運おみくじを同梱！</span>', plusEnd: T.ny },
     { key: 'boost', code: 'yth-260', name: '美顔器 Deep Boost', off: ['7,809', '円'],
       s: J('2026-12-26T10:00'), e: T.jan8,
 set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</span>', ''], ['set-mask', '生VC<span class="nw">シートマスク</span>', '<b>2</b>枚'], ['set-toner', '化粧水ミニ', '<b>1</b>個<small>(18ml)</small>']],
@@ -53,28 +56,28 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
   var DEAL20 = { t: 'deal', v: 20, s: T.dealS, e: T.dealE };
   var ITEMS = [
     ['10000000', '生VC美白' + S1 + '美容液' + QD + ' 1ml×28包', [{ t: 'c20', s: T.ny, e: T.c20b }, { t: 'c20', s: T.c20v, e: T.vcEnd, h: 1 }, { t: 'deal', v: 20, s: T.vcEnd, e: T.end }], 'vc'],
-    ['yb-116-001', '生VA美容液' + QD + ' 1ml×28包', [C20], 1],
+    ['yb-116-001', '生VA美容液' + QD + ' 1g×28包', [C20], 1],
     ['yb-125-001', '生AZ美容液 1g×28包', [C20], 1],
-    ['yb-126-001', '生PDRN' + S2 + '美容液 1ml×28包', [C20], 1],
+    ['yb-126-001', '生PDRN' + S2 + '美容液 1g×28包', [C20], 1],
     ['500-08', '選べる<span class="nw">楽天市場限定セット</span>', [C20], 1],
     ['10000007', '生VC美白' + S1 + '<span class="nw">クリーム' + QD + '</span> 30g', [C20], 1],
     ['ys-r186', '生VC美白' + S1 + '化粧水' + QD + '<span class="nw">＋リフィル2パック</span> <span class="nw">大容量セット</span>', [C20], 1],
     ['yb-115-001', '生VCホワイト<span class="nw">クリアフォーム 120g</span>', [C20], 1],
     ['yb-120-001', 'フュージョン<span class="nw">クレンジング 120ml</span>', [C20], 1],
     ['yb-117-001', '生VCホワイト乳液 75ml', [C20], 1],
-    ['yb-113-001', '美白' + S1 + 'ハンドセラム 35g', [C20], 1],
-    ['yb-114-001', '生VCリップ美容液', [C20], 1],
-    ['yb-118-001', 'VAリンクルアイセラム 10ml', [C20], 1],
+    ['yb-113-001', '美白' + S1 + 'ハンドセラム' + QD + ' 35g', [C20], 1],
+    ['yb-114-001', '生VCリップ美容液' + QD, [C20], 1],
+    ['yb-118-001', 'VAリンクルアイセラム' + QD + ' 10ml', [C20], 1],
     ['yb-121-001', 'マルチスクエア<span class="nw">シートマスク</span>', [C20], 1],
-    ['10000001', '美白' + S1 + 'シートマスク 22ml×6枚', [C20], 1],
+    ['10000001', '美白' + S1 + 'シートマスク' + QD + ' 22ml×6枚', [C20], 1],
     ['yb-127-001', 'ピュアマスク <span class="nw">大容量ボックス</span><span class="nw">タイプ 28枚入り</span>', [C20], 1],
     ['ys-r129', 'ピュアマスク <span class="nw">7枚入り</span> <span class="nw">4袋/8袋セット</span>', [C20], 1],
     ['pokemon', 'ポケモンパッケージ <span class="nw">美容液 1ml×28包</span>', [C20], 0],
     ['toystory', 'トイ・ストーリー <span class="nw">コラボ</span> <span class="nw">美容液 1ml×28包</span>', [C20], 0],
     ['anayuki', 'アナと雪の女王 <span class="nw">コラボ</span> <span class="nw">美容液 1ml×28包</span>', [C20], 0],
     ['111-01', '生VC美白' + S1 + '化粧水' + QD + ' 120ml', [DEAL20], 0],
-    ['112', '生VCトーンアップUV 30g', [DEAL20], 0],
-    ['yb-123-001', 'クッション<span class="nw">ファンデーション</span> <span class="nw">エアレス 15g</span>', [DEAL20], 0],
+    ['112', '生VCトーンアップUV' + QD + ' 30g', [DEAL20], 0],
+    ['yb-123-001', 'クッション<span class="nw">ファンデーション' + QD + '</span> <span class="nw">エアレス 15g</span>', [DEAL20], 0],
     ['yb-119-001', '飲むビタミンC <span class="nw">リポソーム</span>', [{ t: 'deal', v: 50, s: T.dealS, e: T.dealE }], 0]
   ];
   /* ▲ 編集箇所 ───────────────────────────────── */
@@ -175,7 +178,8 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
         '<p class="tk-v">' + off('20', '%') + '</p>' +
       '</div><div class="tk-bot">' +
         /* 期間はクーポンごと: 1/3まで①、1/4からは②③それぞれのボタンの上に出す */
-        (t < T.c20b ? '<p class="tk-dt">' + span(T.ny, T.c20b) + '</p>' : '') + NOTE + c20Buttons() +
+        (t < T.c20b ? '<p class="tk-dt">' + span(T.ny, T.c20b) + '</p>' +
+          '<p class="cp-next">1/4(月)からも20%OFFクーポンを<span class="nw">お使いいただけます。</span><br><span class="nw">生VC美白' + S1 + '美容液' + QD + '：</span><span class="nw">1/4(月)0:00〜1/5(火)9:59</span><br><span class="nw">その他の対象商品：</span><span class="nw">1/4(月)0:00〜1/6(水)9:59</span></p>' : '') + NOTE + c20Buttons() +
       '</div>';
 
     /* 生VC美白美容液のお年玉が終わったら(1/5 10:00〜)、その案内文も消す */
@@ -193,8 +197,9 @@ set: [['set-serum', '生VC美白' + S1 + '<span class="nw">美容液' + QD + '</
         '<div class="tk-r">' +
           (c.lead && state(s, e) !== 'end' ? '<p class="st st--on">' + c.lead + '</p>' : badge(s, e)) +
           '<p class="tk-nm"><a href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener">' + c.name + '</a></p>' +
-          '<p class="tk-v">' + off(c.off[0], c.off[1]) + '</p>' +
+          (c.price || '<p class="tk-v">' + off(c.off[0], c.off[1]) + '</p>') +
           '<p class="tk-dt">' + span(s, e) + '</p>' +
+          (c.next && t < c.split ? '<p class="cp-next">' + c.next + '</p>' : '') +
 (c.set ? '</div><div class="tk-set"><p class="tk-set__h">特別セット</p><ul>' + c.set.map(function (x) {
             return '<li><img src="images/' + x[0] + '.webp?v=1" width="480" height="400" alt="" loading="lazy"><span>' + x[1] + '</span>' + (x[2] ? '<em>' + x[2] + '</em>' : '') + '</li>';
           }).join('') + '</ul>' : c.key === 'trial' ? '</div><div class="tk-set">' : '') +

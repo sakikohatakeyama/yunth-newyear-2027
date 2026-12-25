@@ -650,5 +650,22 @@ body{background:var(--r3);color:#fff}
 .omk-mid{position:relative}
 .fin{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;margin:0;padding:0;border-radius:inherit;text-align:center;color:#fff;pointer-events:none}
 .fin[hidden]{display:none}
-.fin>span{transform:translateY(-53px);width:100%;padding:.42em 0;background:rgba(70,70,70,.8);font-size:clamp(28px,8.4vw,40px);font-weight:700;line-height:1.45;}
+.fin>span{transform:translateY(-46px);width:100%;padding:.42em 0;background:rgba(70,70,70,.8);font-size:clamp(28px,8.4vw,40px);font-weight:700;line-height:1.45;}
 .is-fin [data-fuku] .st,.is-fin [data-fuku] .btn--cp,.is-fin .bar,.is-fin .rail .btn,.is-fin .caution [data-until]{display:none}
+
+/* 弁護士確認の修正(12/25) */
+.cp-next{margin-top:6px;font-size:clamp(14.5px,4vw,19px);font-weight:700;line-height:1.55;color:var(--ink)}
+.cp-next sup{line-height:0}
+.pr{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:baseline;column-gap:clamp(5px,1.6vw,12px);margin:10px 0 12px;color:var(--ink)}
+.pr p{margin:0}
+.pr-l{grid-column:1/-1;font-weight:700;font-size:clamp(18px,5.2vw,26px);line-height:1.4;text-align:center}
+.pr-r{display:contents}
+.pr-r span{font-family:"Jost",sans-serif;font-weight:500;font-size:clamp(15px,4.8vw,31px);text-align:left}
+.pr-r b{font-family:"Jost",sans-serif;font-weight:600;font-size:clamp(32px,10.4vw,66px);line-height:1.12;color:#e8203a;text-align:right;letter-spacing:-.01em}
+.pr-r small{font-weight:700;font-size:clamp(10.5px,3.3vw,20px);color:#e8203a;white-space:nowrap;margin-left:-.3em}
+.omk-ph{margin:0;padding:8px 14px 2px;font-size:clamp(13.5px,3.8vw,17px);font-weight:500;line-height:1.5;text-align:center;color:#3b2a2c}
+.is-omkend .omk-ph{padding-top:0;padding-bottom:10px}
+.fv-ny .fv-omk .fv-omk__n{display:block;width:0;min-width:100%;white-space:normal;font-size:.84em;font-weight:500;line-height:1.5;margin-top:.3em}
+.rail-nav .is-new .is-new__p{display:block;font-size:14px;line-height:1.5}
+.rail-nav .is-new sup{line-height:0}
+.fv-ny .fv-omk .fv-omk__n .nw{font-size:1em;font-weight:inherit}
