@@ -23,7 +23,7 @@
     c20a: 'https://coupon.rakuten.co.jp/getCoupon?getkey=TlBPSy1JRVdPLTlOSkYtM1RHRg--&rt=',  // 20%OFF① 1/1 0:00〜1/3 23:59
     c20b: 'https://coupon.rakuten.co.jp/getCoupon?getkey=Rzc0Mi1IR0FQLUhLR0ktWFdUUQ--&rt=',  // 20%OFF② 1/4 0:00〜1/6 9:59 (VC美容液以外)
     c20v: 'https://coupon.rakuten.co.jp/getCoupon?getkey=T0FVTS1YWk41LUNQVUQtMUVBUw--&rt=',  // 20%OFF③ 1/4 19:00〜1/5 9:59 (VC美容液のみ)
-    fuku: '', boost: '', trial: '', diary: '' };
+    fuku: '', boost: '', trial: '' };
 
   var ITEM_URL = 'https://item.rakuten.co.jp/yunth/';
   var NOTE = '<p class="cp-note">※【公式】Yunth Store<span class="nw">楽天市場店で使用可能。</span></p>';
@@ -50,7 +50,6 @@
     ['yb-116-001', '生VA美容液' + QD + ' 1ml×28包', [C20], 1],
     ['yb-125-001', '生AZ美容液 1g×28包', [C20], 1],
     ['yb-126-001', '生PDRN' + S2 + '美容液 1ml×28包', [C20], 1],
-    ['ys-r184', '美顔器 <span class="nw">Deep Boostセット</span>', [C20], 1],
     ['500-08', '選べる<span class="nw">楽天市場限定セット</span>', [C20], 1],
     ['10000007', '生VC美白' + S1 + '<span class="nw">クリーム' + QD + '</span> 30g', [C20], 1],
     ['ys-r186', '生VC美白' + S1 + '化粧水' + QD + '<span class="nw">＋リフィル2パック</span> <span class="nw">大容量セット</span>', [C20], 1],
@@ -65,12 +64,12 @@
     ['yb-127-001', 'ピュアマスク <span class="nw">大容量ボックス</span><span class="nw">タイプ 28枚入り</span>', [C20], 1],
     ['ys-r129', 'ピュアマスク <span class="nw">7枚入り</span> <span class="nw">4袋/8袋セット</span>', [C20], 1],
     ['pokemon', 'ポケモンパッケージ <span class="nw">美容液 1ml×28包</span>', [C20], 0],
-    ['toystory', 'トイ・ストーリー コラボ <span class="nw">美容液 1ml×28包</span>', [C20], 0],
+    ['toystory', 'トイ・ストーリー <span class="nw">コラボ</span> <span class="nw">美容液 1ml×28包</span>', [C20], 0],
+    ['anayuki', 'アナと雪の女王 <span class="nw">コラボ</span> <span class="nw">美容液 1ml×28包</span>', [C20], 0],
     ['111-01', '生VC美白' + S1 + '化粧水' + QD + ' 120ml', [DEAL20], 0],
     ['112', '生VCトーンアップUV 30g', [DEAL20], 0],
     ['yb-123-001', 'クッション<span class="nw">ファンデーション</span> <span class="nw">エアレス 15g</span>', [DEAL20], 0],
-    ['yb-119-001', '飲むビタミンC <span class="nw">リポソーム</span>', [{ t: 'deal', v: 50, s: T.dealS, e: T.dealE }], 0],
-    ['ys-r157', '秋のときめき<span class="nw">ダイアリー 第二弾</span>', [{ t: 'c57' }], 0]
+    ['yb-119-001', '飲むビタミンC <span class="nw">リポソーム</span>', [{ t: 'deal', v: 50, s: T.dealS, e: T.dealE }], 0]
   ];
   /* ▲ 編集箇所 ───────────────────────────────── */
 
@@ -192,7 +191,6 @@
         var sd = new Date(o.s + 9 * 3600000), soon = state(o.s, o.e) === 'soon' ? '<small>' + (sd.getUTCMonth() + 1) + '/' + sd.getUTCDate() + (o.h ? ' ' + sd.getUTCHours() + ':' + pad(sd.getUTCMinutes()) : '') + 'から</small>' : '';
         var big = function (n, r1, r2) { return '<span class="off"><b>' + n + '</b><span class="off__r"><span class="off__u"><i class="p">' + r1 + '</i></span><span class="off__c">' + r2 + '</span></span></span>'; };
         var lb = o.t === 'c20' ? big(20, '%OFF', 'クーポン')
-          : o.t === 'c57' ? big(57, '%OFF', 'クーポン')
           : '<small class="dl">楽天スーパーDEAL</small>' + big(o.v, '%', '還元').replace('<span class="off">', '<span class="off off--pt"><span class="off__pt">ポイント</span>');
         of = '<span class="it-of' + (soon ? ' is-soon' : '') + '">' + soon + lb + '</span>';
       }
